@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0284c7" />
+<link rel="manifest" href="/manifest.json" />
+<title>Veyon Mobile Master</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --card2: #334155; --text: #f8fafc;
+    --muted: #94a3b8; --accent: #0ea5e9; --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+  header { position: sticky; top: 0; z-index: 20; background: #0284c7; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  header h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  header button { background: rgba(255,255,255,.18); border: none; color: #fff; padding: 7px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  .wrap { padding: 12px; max-width: 900px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .card h2 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input, select { background: #0f172a; color: var(--text); border: 1px solid #475569; border-radius: 10px; padding: 10px 12px; font-size: 14px; width: 100%; }
+  .btn { border: none; border-radius: 11px; padding: 11px 14px; font-size: 14px; font-weight: 600; color: #fff; background: var(--accent); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:active { transform: scale(.97); }
+  .btn-ok { background: var(--ok); }
+  .btn-warn { background: var(--warn); color: #111; }
+  .btn-danger { background: var(--danger); }
+  .btn-sec { background: var(--card2); }
+  .grid-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .grid-pcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .pc { background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 10px; cursor: pointer; transition: .15s; }
+  .pc.selected { border-color: var(--accent); background: #0c4a6e44; }
+  .pc-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; display: inline-block; }
+  .dot.on { background: var(--ok); }
+  .pc-sub { font-size: 12px; color: var(--muted); margin-top: 3px; word-break: break-all; }
+  .thumb { width: 100%; height: 86px; object-fit: cover; border-radius: 7px; margin-top: 8px; background: #1e293b; display: none; }
+  .thumb.show { display: block; }
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0284c7; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: .25s; z-index: 50; max-width: 92vw; text-align: center; }
+  .toast.show { opacity: 1; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--card); border-radius: 16px; padding: 16px; width: 100%; max-width: 440px; }
+  .modal h3 { margin: 0 0 10px; font-size: 16px; }
+  .small { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>📱 Veyon Mobile Master</h1>
+  <button onclick="openAuthModal()">🔑 Đăng nhập</button>
+</header>
+
+<div class="wrap">
+  <!-- Phòng máy & danh sách máy -->
+  <div class="card">
+    <h2>Phòng máy & Chọn máy học sinh</h2>
+    <div class="row">
+      <select id="locationSelect" onchange="renderComputers()" style="flex:1"></select>
+      <button class="btn btn-sec" onclick="loadLocations()">↻</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn btn-sec" style="flex:1" onclick="selectAll(true)">Chọn tất cả</button>
+      <button class="btn btn-sec" style="flex:1" onclick="selectAll(false)">Bỏ chọn</button>
+      <button class="btn" style="flex:1" onclick="connectSelected()">Kết nối & Xem màn hình</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="manualHost" placeholder="Hoặc thêm IP thủ công (vd: 192.168.1.101)" style="flex:1" />
+      <button class="btn btn-sec" onclick="addManualHost()">+ Thêm</button>
+    </div>
+    <div id="pcGrid" class="grid-pcs"></div>
+  </div>
+
+  <!-- Điều khiển nhanh -->
+  <div class="card">
+    <h2>Điều khiển nhanh (cho các máy đã chọn)</h2>
+    <div class="grid-actions">
+      <button class="btn btn-danger" onclick="runFeature(F.SCREEN_LOCK, true)">🔒 Khóa màn hình</button>
+      <button class="btn btn-ok" onclick="runFeature(F.SCREEN_LOCK, false)">🔓 Mở khóa</button>
+      <button class="btn btn-warn" onclick="runFeature(F.BLOCK_NET, true, {allowLan:true})">🚫 Chặn Internet</button>
+      <button class="btn btn-ok" onclick="runFeature(F.UNBLOCK_NET, true)">🌐 Mở lại Internet</button>
+      <button class="btn btn-warn" onclick="openWebBlockModal()">🛡️ Chặn web cụ thể</button>
+      <button class="btn btn-sec" onclick="runFeature(F.UNBLOCK_WEB, true)">✅ Gỡ chặn web</button>
+      <button class="btn" onclick="openQuickLaunchModal()">🚀 Mở App / Web</button>
+      <button class="btn btn-sec" onclick="openMessageModal()">💬 Gửi tin nhắn</button>
+      <button class="btn btn-warn" onclick="confirmPower(F.REBOOT, 'khởi động lại')">🔄 Khởi động lại</button>
+      <button class="btn btn-danger" onclick="confirmPower(F.POWER_DOWN, 'tắt máy')">⏻ Tắt máy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác thực -->
+<div id="authModal" class="modal-bg">
+  <div class="modal">
+    <h3>🔑 Cấu hình xác thực máy học sinh</h3>
+    <p class="small">Chọn phương thức xác thực khớp với Veyon Configurator của phòng máy.</p>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <select id="authType" onchange="toggleAuthFields()">
+        <option value="keyfile">Xác thực bằng Khóa (Key file)</option>
+        <option value="logon">Xác thực bằng Tài khoản Windows</option>
+      </select>
+      <input id="authKeyName" placeholder="Tên khóa (vd: phongmay)" />
+      <input id="authUser" placeholder="Tên đăng nhập Windows" style="display:none" />
+      <input id="authPass" type="password" placeholder="Mật khẩu Windows" style="display:none" />
+      <div class="row" style="justify-content:flex-end;margin-top:6px">
+        <button class="btn btn-sec" onclick="closeModal('authModal')">Đóng</button>
+        <button class="btn btn-ok" onclick="saveAuth()">Lưu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal chặn web cụ thể -->
+<div id="webBlockModal" class="modal-bg">
+  <div class="modal">
+    <h3>🛡️ Chặn trang web cụ thể</h3>
+    <p class="small">Nhập danh sách tên miền cách nhau bởi dấu phẩy hoặc xuống dòng:</p>
+    <textarea id="domainsInput" rows="5" style="width:100%;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px;font-size:14px">facebook.com, youtube.com, tiktok.com</textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn btn-sec" onclick="closeModal('webBlockModal')">Hủy</button>
+      <button class="btn btn-danger" onclick="applyWebBlock()">Áp dụng chặn</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal mở app / web -->
+<div id="quickModal" class="modal-bg">
+  <div class="modal">
+    <h3>🚀 Mở Ứng dụng / Trang web</h3>
+    <div style="display:grid;gap:8px">
+      <select id="quickType">
+        <option value="web">Mở trang web (URL)</option>
+        <option value="app">Chạy ứng dụng (Đường dẫn / Lệnh)</option>
+      </select>
+      <input id="quickValue" placeholder="https://lms.school.edu.vn hoặc notepad.exe" />
+      <div class="row" style="justify-content:flex-end;margin-top:6px">
+        <button class="btn btn-sec" onclick="closeModal('quickModal')">Hủy</button>
+        <button class="btn" onclick="executeQuickLaunch()">Thực hiện</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal gửi tin nhắn -->
+<div id="msgModal" class="modal-bg">
+  <div class="modal">
+    <h3>💬 Gửi tin nhắn tới học sinh</h3>
+    <textarea id="msgInput" rows="4" placeholder="Nhập nội dung thông báo..." style="width:100%;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:10px;padding:10px;font-size:14px"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn btn-sec" onclick="closeModal('msgModal')">Hủy</button>
+      <button class="btn btn-ok" onclick="sendTextMessage()">Gửi ngay</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const F = {
+  SCREEN_LOCK: "ccb535a2-1d24-4cc1-a709-8b47d2b2ac79",
+  BLOCK_NET:   "e4a9d1b7-8c65-4fac-8b47-5d0f1a2b3c45",
+  UNBLOCK_NET: "e5b0e2c8-9d76-40bd-9c58-6e1f2a3b4c56",
+  BLOCK_WEB:   "e6c1f3d9-ae87-41ce-ad69-7f2a3b4c5d67",
+  UNBLOCK_WEB: "e7d204ea-bf98-42df-be7a-803b4c5d6e78",
+  REBOOT:      "4f7d98f0-395a-4fff-b968-e49b8d0f748c",
+  POWER_DOWN:  "a88039f2-6716-40d8-b4e1-9f5cd48e91ed",
+  START_APP:   "da9ca56a-b2ad-4fff-8f8a-929b2927b442",
+  OPEN_WEB:    "8a11a75d-b3db-48b6-b9cb-f8422ddd5b0c",
+  TEXT_MSG:    "e75ae9c8-ac17-4d00-8f0d-019348346208"
+};
+const AUTH_METHOD_KEYFILE = "0c69b301-81b4-42d6-8fae-128cdd113314";
+const AUTH_METHOD_LOGON   = "63611f7c-b457-42c7-832e-67d0f9281085";
+
+let locations = [];
+let selectedHosts = new Set();
+let connections = {}; // host -> connectionUid
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function openAuthModal() {
+  document.getElementById("authType").value = localStorage.getItem("veyon_authType") || "keyfile";
+  document.getElementById("authKeyName").value = localStorage.getItem("veyon_keyName") || "";
+  document.getElementById("authUser").value = localStorage.getItem("veyon_user") || "";
+  document.getElementById("authPass").value = localStorage.getItem("veyon_pass") || "";
+  toggleAuthFields();
+  document.getElementById("authModal").classList.add("open");
+}
+function toggleAuthFields() {
+  const isKey = document.getElementById("authType").value === "keyfile";
+  document.getElementById("authKeyName").style.display = isKey ? "block" : "none";
+  document.getElementById("authUser").style.display = isKey ? "none" : "block";
+  document.getElementById("authPass").style.display = isKey ? "none" : "block";
+}
+function saveAuth() {
+  localStorage.setItem("veyon_authType", document.getElementById("authType").value);
+  localStorage.setItem("veyon_keyName", document.getElementById("authKeyName").value.trim());
+  localStorage.setItem("veyon_user", document.getElementById("authUser").value.trim());
+  localStorage.setItem("veyon_pass", document.getElementById("authPass").value);
+  closeModal("authModal");
+  toast("Đã lưu cấu hình xác thực");
+}
+
+function openWebBlockModal() {
+  const saved = localStorage.getItem("veyon_blocked_domains");
+  if (saved) document.getElementById("domainsInput").value = saved;
+  document.getElementById("webBlockModal").classList.add("open");
+}
+function openQuickLaunchModal() { document.getElementById("quickModal").classList.add("open"); }
+function openMessageModal() { document.getElementById("msgModal").classList.add("open"); }
+
+async function loadLocations() {
+  try {
+    const res = await fetch("/api/v1/locations");
+    const data = await res.json();
+    locations = data.locations || [];
+  } catch (e) {
+    locations = [];
+  }
+  const manual = JSON.parse(localStorage.getItem("veyon_manual_hosts") || "[]");
+  if (manual.length) {
+    locations.push({ name: "Máy thêm thủ công", computers: manual.map(h => ({ name: h, host: h })) });
+  }
+  const sel = document.getElementById("locationSelect");
+  sel.innerHTML = "";
+  if (!locations.length) {
+    sel.innerHTML = "<option value='-1'>Chưa có phòng máy (hãy thêm IP thủ công)</option>";
+  } else {
+    locations.forEach((loc, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${loc.name} (${loc.computers.length} máy)`;
+      sel.appendChild(opt);
+    });
+  }
+  renderComputers();
+}
+
+function addManualHost() {
+  const ip = document.getElementById("manualHost").value.trim();
+  if (!ip) return;
+  const list = JSON.parse(localStorage.getItem("veyon_manual_hosts") || "[]");
+  if (!list.includes(ip)) {
+    list.push(ip);
+    localStorage.setItem("veyon_manual_hosts", JSON.stringify(list));
+  }
+  document.getElementById("manualHost").value = "";
+  selectedHosts.add(ip);
+  loadLocations();
+}
+
+function currentComputers() {
+  const idx = parseInt(document.getElementById("locationSelect").value, 10);
+  return (idx >= 0 && locations[idx]) ? locations[idx].computers : [];
+}
+
+function renderComputers() {
+  const grid = document.getElementById("pcGrid");
+  grid.innerHTML = "";
+  for (const c of currentComputers()) {
+    const div = document.createElement("div");
+    div.className = "pc" + (selectedHosts.has(c.host) ? " selected" : "");
+    div.onclick = () => {
+      if (selectedHosts.has(c.host)) selectedHosts.delete(c.host);
+      else selectedHosts.add(c.host);
+      renderComputers();
+    };
+    const isConn = !!connections[c.host];
+    div.innerHTML = `
+      <div class="pc-head"><span>${c.name}</span><span class="dot ${isConn ? 'on' : ''}"></span></div>
+      <div class="pc-sub">${c.host}</div>
+      <img id="thumb-${c.host.replace(/[^a-zA-Z0-9]/g,'_')}" class="thumb" />
+    `;
+    grid.appendChild(div);
+  }
+}
+
+function selectAll(flag) {
+  for (const c of currentComputers()) {
+    if (flag) selectedHosts.add(c.host);
+    else selectedHosts.delete(c.host);
+  }
+  renderComputers();
+}
+
+async function ensureConnection(host) {
+  if (connections[host]) return connections[host];
+  const authType = localStorage.getItem("veyon_authType") || "keyfile";
+  const body = authType === "keyfile"
+    ? { method: AUTH_METHOD_KEYFILE, credentials: { keyname: localStorage.getItem("veyon_keyName") || "" } }
+    : { method: AUTH_METHOD_LOGON, credentials: { username: localStorage.getItem("veyon_user") || "", password: localStorage.getItem("veyon_pass") || "" } };
+
+  const res = await fetch(`/api/v1/authentication/${encodeURIComponent(host)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (data["connection-uid"]) {
+    connections[host] = data["connection-uid"];
+    return connections[host];
+  }
+  return null;
+}
+
+async function connectSelected() {
+  const hosts = [...selectedHosts];
+  if (!hosts.length) return toast("Hãy chọn ít nhất 1 máy học sinh");
+  toast(`Đang kết nối ${hosts.length} máy...`);
+  let ok = 0;
+  await Promise.all(hosts.map(async host => {
+    const uid = await ensureConnection(host);
+    if (uid) {
+      ok++;
+      try {
+        const imgRes = await fetch(`/api/v1/framebuffer?format=jpeg&quality=60&width=320`, {
+          headers: { "Connection-Uid": uid }
+        });
+        if (imgRes.ok) {
+          const blob = await imgRes.blob();
+          const el = document.getElementById("thumb-" + host.replace(/[^a-zA-Z0-9]/g, "_"));
+          if (el) { el.src = URL.createObjectURL(blob); el.classList.add("show"); }
+        }
+      } catch (_) {}
+    }
+  }));
+  renderComputers();
+  toast(`Đã kết nối ${ok}/${hosts.length} máy`);
+}
+
+async function runFeature(featureUid, active, args = {}) {
+  const hosts = [...selectedHosts];
+  if (!hosts.length) return toast("Hãy chọn ít nhất 1 máy học sinh");
+  let ok = 0;
+  await Promise.all(hosts.map(async host => {
+    const uid = await ensureConnection(host);
+    if (!uid) return;
+    const res = await fetch(`/api/v1/feature/${featureUid}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "Connection-Uid": uid },
+      body: JSON.stringify({ active, arguments: args })
+    });
+    if (res.ok) ok++;
+  }));
+  toast(`Đã gửi lệnh tới ${ok}/${hosts.length} máy`);
+}
+
+function applyWebBlock() {
+  const raw = document.getElementById("domainsInput").value;
+  localStorage.setItem("veyon_blocked_domains", raw);
+  const domains = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+  closeModal("webBlockModal");
+  runFeature(F.BLOCK_WEB, true, { domains });
+}
+
+function executeQuickLaunch() {
+  const type = document.getElementById("quickType").value;
+  const val = document.getElementById("quickValue").value.trim();
+  if (!val) return;
+  closeModal("quickModal");
+  if (type === "web") runFeature(F.OPEN_WEB, true, { websiteUrls: [val] });
+  else runFeature(F.START_APP, true, { applications: [val] });
+}
+
+function sendTextMessage() {
+  const text = document.getElementById("msgInput").value.trim();
+  if (!text) return;
+  closeModal("msgModal");
+  runFeature(F.TEXT_MSG, true, { text });
+}
+
+function confirmPower(uid, label) {
+  if (!selectedHosts.size) return toast("Hãy chọn ít nhất 1 máy học sinh");
+  if (confirm(`Bạn có chắc muốn ${label} ${selectedHosts.size} máy đang chọn không?`)) {
+    runFeature(uid, true);
+  }
+}
+
+loadLocations();
+</script>
+</body>
+</html>

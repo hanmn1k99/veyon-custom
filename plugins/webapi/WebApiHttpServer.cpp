@@ -5,7 +5,10 @@
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QtHttpServer/qhttpserverfutureresponse.h>
 #endif
+#include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QSslCertificate>
 #include <QSslKey>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
@@ -20,6 +23,9 @@
 
 #include "Filesystem.h"
 #include "HostAddress.h"
+#include "NetworkObject.h"
+#include "NetworkObjectDirectory.h"
+#include "NetworkObjectDirectoryManager.h"
 #include "ProcessHelper.h"
 #include "WebApiConfiguration.h"
 #include "WebApiController.h"
@@ -305,6 +311,59 @@ bool WebApiHttpServer::start()
 	success &= addRoute<Method::Put>(QStringLiteral("feature/<arg>"), &WebApiController::setFeatureStatus);
 	success &= addRoute<Method::Get>(QStringLiteral("user"), &WebApiController::getUserInformation);
 	success &= addRoute<Method::Get>(QStringLiteral("session"), &WebApiController::getSessionInformation);
+
+	// Configured classrooms & computers for Mobile PWA UI
+	success &= bool(m_server->route(QStringLiteral("/api/v1/locations"), QHttpServerRequest::Method::Get, [] {
+		QJsonArray locationsArray;
+		auto* directory = VeyonCore::networkObjectDirectoryManager().configuredDirectory();
+		if (directory)
+		{
+			const auto locations = directory->queryObjects(NetworkObject::Type::Location,
+														   NetworkObject::Attribute::None, {});
+			for (const auto& loc : locations)
+			{
+				QJsonArray computersArray;
+				const auto computers = directory->queryParents(loc).isEmpty()
+										   ? directory->objects(loc)
+										   : directory->objects(loc);
+				for (const auto& comp : computers)
+				{
+					if (comp.type() == NetworkObject::Type::Host)
+					{
+						QJsonObject cObj;
+						cObj[QStringLiteral("name")] = comp.name();
+						cObj[QStringLiteral("host")] = directory->queryObjectAttribute(comp.uid(), NetworkObject::Attribute::HostAddress).toString();
+						cObj[QStringLiteral("mac")] = directory->queryObjectAttribute(comp.uid(), NetworkObject::Attribute::MacAddress).toString();
+						computersArray.append(cObj);
+					}
+				}
+				QJsonObject lObj;
+				lObj[QStringLiteral("name")] = loc.name();
+				lObj[QStringLiteral("computers")] = computersArray;
+				locationsArray.append(lObj);
+			}
+		}
+		return QHttpServerResponse{QJsonObject{{QStringLiteral("locations"), locationsArray}}};
+	}));
+
+	// Embedded Mobile PWA UI for Android / iOS browsers
+	success &= bool(m_server->route(QStringLiteral("/"), QHttpServerRequest::Method::Get, [] {
+		QFile f(QStringLiteral(":/webapi/mobile.html"));
+		if (f.open(QFile::ReadOnly))
+		{
+			return QHttpServerResponse{QByteArrayLiteral("text/html; charset=utf-8"), f.readAll()};
+		}
+		return QHttpServerResponse{QHttpServerResponse::StatusCode::NotFound};
+	}));
+
+	success &= bool(m_server->route(QStringLiteral("/manifest.json"), QHttpServerRequest::Method::Get, [] {
+		QFile f(QStringLiteral(":/webapi/manifest.json"));
+		if (f.open(QFile::ReadOnly))
+		{
+			return QHttpServerResponse{QByteArrayLiteral("application/manifest+json; charset=utf-8"), f.readAll()};
+		}
+		return QHttpServerResponse{QHttpServerResponse::StatusCode::NotFound};
+	}));
 
 	if (m_debug)
 	{

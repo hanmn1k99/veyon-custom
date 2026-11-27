@@ -43,6 +43,10 @@ if [ -f "$ROOT/HDSD.md" ]; then
     cp "$ROOT/HDSD.md" "$DIST/HDSD.md"
 fi
 
+if [ -f "$ROOT/Start-Mobile-Server.bat" ]; then
+    cp "$ROOT/Start-Mobile-Server.bat" "$DIST/Start-Mobile-Server.bat"
+fi
+
 echo "=== Packaged successfully into $DIST ==="
 ls -lh "$DIST/veyon-master.exe" "$DIST/veyon-configurator.exe" "$DIST/translations/veyon_vi.qm" \
     "$DIST/plugins/powercontrol.dll" "$DIST/plugins/desktopservices.dll" \
