@@ -5,7 +5,7 @@
 !define COPYRIGHT "2004-2026 Veyon Solutions / Veyon Custom"
 !define DESCRIPTION "Veyon Custom Installer"
 !define LICENSE_TXT "COPYING"
-!define INSTALLER_NAME "veyon-${VERSION}-custom-@VEYON_WINDOWS_ARCH@-setup.exe"
+!define INSTALLER_NAME "veyon-custom-@VEYON_WINDOWS_ARCH@.exe"
 !define MAIN_APP_EXE "veyon-master.exe"
 !define INSTALL_TYPE "SetShellVarContext all"
 !define REG_ROOT "HKLM"

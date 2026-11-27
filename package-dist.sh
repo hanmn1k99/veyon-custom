@@ -57,10 +57,10 @@ sed -i 's|nsis/|nsis\\|g; s|plugins/|plugins\\|g; s|translations/|translations\\
 # Build official-style NSIS Windows Setup installer (.exe)
 echo "=== Building NSIS Setup Installer (.exe) ==="
 (cd "$DIST" && makensis veyon.nsi)
-mv "$DIST/"veyon-*-custom-*-setup.exe "$ROOT/"
+mv "$DIST/"veyon-custom-*.exe "$ROOT/"
 
 # Clean NSIS temporary assets from portable dist/
 rm -rf "$DIST/nsis" "$DIST/veyon.nsi" "$DIST/COPYING"
 
 echo "=== Packaged successfully ==="
-ls -lh "$ROOT/"veyon-*-custom-*-setup.exe "$DIST/veyon-master.exe" "$DIST/plugins/webapi.dll"
+ls -lh "$ROOT/"veyon-custom-*.exe "$DIST/veyon-master.exe" "$DIST/plugins/webapi.dll"
