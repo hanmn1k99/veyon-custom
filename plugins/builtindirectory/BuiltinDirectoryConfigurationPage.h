@@ -34,6 +34,8 @@ private Q_SLOTS:
 	void removeComputer();
 	void moveComputerUp();
 	void moveComputerDown();
+	void importDirectory();
+	void exportDirectory();
 
 private:
 	void populateLocations();

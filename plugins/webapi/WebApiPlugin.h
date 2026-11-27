@@ -7,17 +7,23 @@
 
 #include "CommandLinePluginInterface.h"
 #include "ConfigurationPagePluginInterface.h"
+#include "FeatureProviderInterface.h"
 #include "WebApiConfiguration.h"
 
 class WebApiHttpServer;
 
-class WebApiPlugin : public QObject, PluginInterface, CommandLinePluginInterface, ConfigurationPagePluginInterface
+class WebApiPlugin : public QObject,
+					 PluginInterface,
+					 CommandLinePluginInterface,
+					 ConfigurationPagePluginInterface,
+					 FeatureProviderInterface
 {
 	Q_OBJECT
 	Q_PLUGIN_METADATA(IID "io.veyon.Veyon.Plugins.WebApi")
 	Q_INTERFACES(PluginInterface
 					 CommandLinePluginInterface
-						 ConfigurationPagePluginInterface)
+						 ConfigurationPagePluginInterface
+							 FeatureProviderInterface)
 public:
 	explicit WebApiPlugin(QObject* parent = nullptr);
 	~WebApiPlugin() override;
@@ -29,7 +35,7 @@ public:
 
 	QVersionNumber version() const override
 	{
-		return QVersionNumber(1, 0);
+		return QVersionNumber(1, 1);
 	}
 
 	QString name() const override
@@ -74,12 +80,25 @@ public:
 
 	ConfigurationPage* createConfigurationPage() override;
 
+	const FeatureList& featureList() const override
+	{
+		return m_features;
+	}
+
+	bool controlFeature(Feature::Uid featureUid, Operation operation, const QVariantMap& arguments,
+						const ComputerControlInterfaceList& computerControlInterfaces) override;
+
+	bool startFeature(VeyonMasterInterface& master, const Feature& feature,
+					  const ComputerControlInterfaceList& computerControlInterfaces) override;
+
 public Q_SLOTS:
 	CommandLinePluginInterface::RunResult handle_help(const QStringList& arguments);
 	CommandLinePluginInterface::RunResult handle_runserver(const QStringList& arguments);
 
 private:
 	void startHttpServerThread();
+	void stopHttpServerThread();
+	void showMobileControlDialog(QWidget* parent);
 
 	static constexpr auto ServerThreadTerminationTimeout = 1000;
 
@@ -87,6 +106,9 @@ private:
 
 	QThread m_httpServerThread;
 	WebApiHttpServer* m_httpServer{nullptr};
+
+	const Feature m_mobileControlFeature;
+	const FeatureList m_features;
 
 	const QMap<QString, QString> m_commands;
 };

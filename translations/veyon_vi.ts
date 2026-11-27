@@ -753,6 +753,78 @@ Make sure that the names of the keys belonging to each other are identical on al
             <source>New computer</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>Import CSV/JSON...</source>
+            <translation>Nhập danh sách (CSV/JSON)...</translation>
+        </message>
+        <message>
+            <source>Export CSV/JSON...</source>
+            <translation>Xuất danh sách (CSV/JSON)...</translation>
+        </message>
+        <message>
+            <source>You can import or export the locations and computers list directly using CSV (Location,Name,HostAddress,MacAddress) or JSON files.</source>
+            <translation>Bạn có thể nhập hoặc xuất trực tiếp danh sách phòng máy &amp; máy tính bằng tệp CSV (Phòng máy,Tên máy,Địa chỉ IP/Host,Địa chỉ MAC) hoặc tệp JSON.</translation>
+        </message>
+        <message>
+            <source>Import Locations and Computers</source>
+            <translation>Nhập danh sách phòng máy &amp; máy tính</translation>
+        </message>
+        <message>
+            <source>CSV or JSON files (*.csv *.json);;CSV files (*.csv);;JSON files (*.json)</source>
+            <translation>Tệp CSV hoặc JSON (*.csv *.json);;Tệp CSV (*.csv);;Tệp JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Import failed</source>
+            <translation>Nhập danh sách thất bại</translation>
+        </message>
+        <message>
+            <source>Could not open file "%1".</source>
+            <translation>Không thể mở tệp "%1".</translation>
+        </message>
+        <message>
+            <source>Invalid JSON format for locations and computers.</source>
+            <translation>Định dạng JSON danh sách phòng máy không hợp lệ.</translation>
+        </message>
+        <message>
+            <source>Import completed</source>
+            <translation>Nhập danh sách hoàn tất</translation>
+        </message>
+        <message>
+            <source>Successfully imported %1 entries from JSON.</source>
+            <translation>Đã nhập thành công %1 mục từ tệp JSON.</translation>
+        </message>
+        <message>
+            <source>Successfully imported %1 computer(s) from CSV.</source>
+            <translation>Đã nhập thành công %1 máy tính từ tệp CSV.</translation>
+        </message>
+        <message>
+            <source>Export Locations and Computers</source>
+            <translation>Xuất danh sách phòng máy &amp; máy tính</translation>
+        </message>
+        <message>
+            <source>CSV files (*.csv);;JSON files (*.json)</source>
+            <translation>Tệp CSV (*.csv);;Tệp JSON (*.json)</translation>
+        </message>
+        <message>
+            <source>Export failed</source>
+            <translation>Xuất danh sách thất bại</translation>
+        </message>
+        <message>
+            <source>Could not write file "%1".</source>
+            <translation>Không thể ghi tệp "%1".</translation>
+        </message>
+        <message>
+            <source>Export completed</source>
+            <translation>Xuất danh sách hoàn tất</translation>
+        </message>
+        <message>
+            <source>Successfully exported locations and computers to JSON.</source>
+            <translation>Đã xuất danh sách phòng máy &amp; máy tính ra tệp JSON thành công.</translation>
+        </message>
+        <message>
+            <source>Successfully exported %1 computer(s) to CSV.</source>
+            <translation>Đã xuất thành công %1 máy tính ra tệp CSV.</translation>
+        </message>
     </context>
     <context>
         <name>BuiltinDirectoryPlugin</name>
@@ -5003,6 +5075,80 @@ Example: [^-]*-(PC[0-9]*)</source>
         <message>
             <source>Commands for running the WebAPI server</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mobile / WebAPI</source>
+            <translation>Mobile / WebAPI</translation>
+        </message>
+        <message>
+            <source>Show Mobile / WebAPI server status, connection links for Android/iOS and SSL certificate.</source>
+            <translation>Xem trạng thái Mobile / WebAPI Server, đường dẫn kết nối cho điện thoại Android/iOS và xuất chứng chỉ SSL.</translation>
+        </message>
+        <message>
+            <source>Mobile / WebAPI Server</source>
+            <translation>Điều khiển từ điện thoại (Mobile / WebAPI)</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;Status:&lt;/b&gt; &lt;span style='color:#10b981'&gt;Running&lt;/span&gt; (%1, port %2)</source>
+            <translation>&lt;b&gt;Trạng thái:&lt;/b&gt; &lt;span style='color:#10b981'&gt;Đang chạy&lt;/span&gt; (%1, cổng %2)</translation>
+        </message>
+        <message>
+            <source>&lt;b&gt;Status:&lt;/b&gt; &lt;span style='color:#ef4444'&gt;Stopped&lt;/span&gt;</source>
+            <translation>&lt;b&gt;Trạng thái:&lt;/b&gt; &lt;span style='color:#ef4444'&gt;Đã dừng&lt;/span&gt;</translation>
+        </message>
+        <message>
+            <source>Stop Server</source>
+            <translation>Dừng Server</translation>
+        </message>
+        <message>
+            <source>Start Server</source>
+            <translation>Bật Server</translation>
+        </message>
+        <message>
+            <source>Open one of the addresses below in Chrome on your Android phone (same Wi-Fi/LAN) to control this classroom:</source>
+            <translation>Mở một trong các đường dẫn bên dưới bằng Chrome trên điện thoại Android (cùng Wi-Fi/LAN) để điều khiển phòng máy:</translation>
+        </message>
+        <message>
+            <source>Copy URL</source>
+            <translation>Sao chép link</translation>
+        </message>
+        <message>
+            <source>Open in Browser</source>
+            <translation>Mở trình duyệt</translation>
+        </message>
+        <message>
+            <source>Export SSL Certificate...</source>
+            <translation>Xuất chứng chỉ SSL...</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Đóng</translation>
+        </message>
+        <message>
+            <source>Copied URL to clipboard:
+%1</source>
+            <translation>Đã sao chép đường dẫn:
+%1</translation>
+        </message>
+        <message>
+            <source>No SSL certificate found yet. Enable HTTPS in Veyon Configurator -&gt; WebAPI and restart Veyon Master to auto-generate one.</source>
+            <translation>Chưa có chứng chỉ SSL. Hãy bật HTTPS trong Veyon Configurator -&gt; WebAPI rồi mở lại Veyon Master để tự động tạo.</translation>
+        </message>
+        <message>
+            <source>Export SSL Certificate</source>
+            <translation>Xuất chứng chỉ SSL</translation>
+        </message>
+        <message>
+            <source>Certificate files (*.crt *.pem)</source>
+            <translation>Tệp chứng chỉ (*.crt *.pem)</translation>
+        </message>
+        <message>
+            <source>SSL certificate exported successfully.</source>
+            <translation>Đã xuất chứng chỉ SSL thành công.</translation>
+        </message>
+        <message>
+            <source>Failed to export SSL certificate.</source>
+            <translation>Không thể xuất chứng chỉ SSL.</translation>
         </message>
     </context>
     <context>

@@ -1,7 +1,14 @@
 // SPDX-FileCopyrightText: 2017-2026 Tobias Junghans <tobydox@veyon.io>
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <QFile>
+#include <QFileDialog>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QTextStream>
 
 #include "BuiltinDirectoryConfiguration.h"
 #include "BuiltinDirectoryConfigurationPage.h"
@@ -17,6 +24,18 @@ BuiltinDirectoryConfigurationPage::BuiltinDirectoryConfigurationPage(BuiltinDire
 	m_configuration(configuration)
 {
 	ui->setupUi(this);
+
+	auto* importButton = new QPushButton(QIcon(QStringLiteral(":/core/document-open.png")),
+										 tr("Import CSV/JSON..."), this);
+	auto* exportButton = new QPushButton(QIcon(QStringLiteral(":/core/document-save.png")),
+										 tr("Export CSV/JSON..."), this);
+	ui->horizontalLayout->addWidget(importButton);
+	ui->horizontalLayout->addWidget(exportButton);
+
+	connect(importButton, &QPushButton::clicked, this, &BuiltinDirectoryConfigurationPage::importDirectory);
+	connect(exportButton, &QPushButton::clicked, this, &BuiltinDirectoryConfigurationPage::exportDirectory);
+
+	ui->label_3->setText(tr("You can import or export the locations and computers list directly using CSV (Location,Name,HostAddress,MacAddress) or JSON files."));
 
 	populateLocations();
 
@@ -235,6 +254,242 @@ void BuiltinDirectoryConfigurationPage::moveComputerDown()
 
 	populateComputers();
 	ui->computerTableWidget->setCurrentCell(row + 1, 0);
+}
+
+
+
+void BuiltinDirectoryConfigurationPage::importDirectory()
+{
+	const QString fileName = QFileDialog::getOpenFileName(
+		this,
+		tr("Import Locations and Computers"),
+		{},
+		tr("CSV or JSON files (*.csv *.json);;CSV files (*.csv);;JSON files (*.json)"));
+
+	if (fileName.isEmpty())
+	{
+		return;
+	}
+
+	QFile file(fileName);
+	if (!file.open(QFile::ReadOnly))
+	{
+		QMessageBox::critical(this, tr("Import failed"),
+							  tr("Could not open file \"%1\".").arg(fileName));
+		return;
+	}
+
+	const QByteArray rawData = file.readAll();
+	file.close();
+
+	if (fileName.endsWith(QStringLiteral(".json"), Qt::CaseInsensitive))
+	{
+		const auto doc = QJsonDocument::fromJson(rawData);
+		QJsonArray importedObjects;
+		if (doc.isArray())
+		{
+			importedObjects = doc.array();
+		}
+		else if (doc.isObject() && doc.object().contains(QStringLiteral("networkObjects")))
+		{
+			importedObjects = doc.object()[QStringLiteral("networkObjects")].toArray();
+		}
+		else
+		{
+			QMessageBox::warning(this, tr("Import failed"),
+								 tr("Invalid JSON format for locations and computers."));
+			return;
+		}
+
+		m_configuration.setNetworkObjects(importedObjects);
+		populateLocations();
+		if (ui->locationTableWidget->rowCount() > 0)
+		{
+			ui->locationTableWidget->setCurrentCell(0, 0);
+		}
+		populateComputers();
+
+		QMessageBox::information(this, tr("Import completed"),
+								 tr("Successfully imported %1 entries from JSON.").arg(importedObjects.size()));
+		return;
+	}
+
+	// CSV format: Location,Name,HostAddress,MacAddress (supports comma or semicolon)
+	QString text = QString::fromUtf8(rawData);
+	if (text.startsWith(QChar(0xFEFF)))
+	{
+		text.remove(0, 1);
+	}
+
+	ObjectManager<NetworkObject> objectManager(m_configuration.networkObjects());
+	QHash<QString, NetworkObject::Uid> locationByName;
+
+	for (const auto& existingVal : m_configuration.networkObjects())
+	{
+		const NetworkObject obj(existingVal.toObject());
+		if (obj.type() == NetworkObject::Type::Location)
+		{
+			locationByName.insert(obj.name().toLower(), obj.uid());
+		}
+	}
+
+	int importedCount = 0;
+	const QStringList lines = text.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+	for (int i = 0; i < lines.size(); ++i)
+	{
+		QString line = lines[i].trimmed();
+		if (line.isEmpty() || line.startsWith(QLatin1Char('#')))
+		{
+			continue;
+		}
+
+		const QChar sep = (line.count(QLatin1Char(';')) > line.count(QLatin1Char(',')))
+							  ? QLatin1Char(';')
+							  : QLatin1Char(',');
+		QStringList cols = line.split(sep);
+		for (auto& c : cols)
+		{
+			c = c.trimmed();
+			if (c.startsWith(QLatin1Char('"')) && c.endsWith(QLatin1Char('"')) && c.size() >= 2)
+			{
+				c = c.mid(1, c.size() - 2);
+			}
+		}
+
+		if (cols.size() < 3)
+		{
+			continue;
+		}
+
+		// Skip header row
+		if (i == 0 &&
+			(cols[0].compare(QStringLiteral("Location"), Qt::CaseInsensitive) == 0 ||
+			 cols[0].compare(QStringLiteral("Phòng máy"), Qt::CaseInsensitive) == 0))
+		{
+			continue;
+		}
+
+		const QString locName = cols[0];
+		const QString compName = cols[1];
+		const QString hostAddr = cols[2];
+		const QString macAddr = cols.size() >= 4 ? cols[3] : QString();
+
+		if (locName.isEmpty() || compName.isEmpty())
+		{
+			continue;
+		}
+
+		NetworkObject::Uid locUid = locationByName.value(locName.toLower());
+		if (locUid.isNull())
+		{
+			locUid = QUuid::createUuid();
+			objectManager.add(NetworkObject(NetworkObject::Type::Location,
+											locName, {}, {}, {}, locUid));
+			locationByName.insert(locName.toLower(), locUid);
+		}
+
+		objectManager.add(NetworkObject(NetworkObject::Type::Host,
+										compName, hostAddr, macAddr, {},
+										QUuid::createUuid(), locUid));
+		++importedCount;
+	}
+
+	m_configuration.setNetworkObjects(objectManager.objects());
+	populateLocations();
+	if (ui->locationTableWidget->rowCount() > 0)
+	{
+		ui->locationTableWidget->setCurrentCell(0, 0);
+	}
+	populateComputers();
+
+	QMessageBox::information(this, tr("Import completed"),
+							 tr("Successfully imported %1 computer(s) from CSV.").arg(importedCount));
+}
+
+
+
+void BuiltinDirectoryConfigurationPage::exportDirectory()
+{
+	const QString fileName = QFileDialog::getSaveFileName(
+		this,
+		tr("Export Locations and Computers"),
+		QStringLiteral("veyon-computers.csv"),
+		tr("CSV files (*.csv);;JSON files (*.json)"));
+
+	if (fileName.isEmpty())
+	{
+		return;
+	}
+
+	QFile file(fileName);
+	if (!file.open(QFile::WriteOnly | QFile::Truncate))
+	{
+		QMessageBox::critical(this, tr("Export failed"),
+							  tr("Could not write file \"%1\".").arg(fileName));
+		return;
+	}
+
+	const auto networkObjects = m_configuration.networkObjects();
+
+	if (fileName.endsWith(QStringLiteral(".json"), Qt::CaseInsensitive))
+	{
+		QJsonObject root;
+		root[QStringLiteral("version")] = 1;
+		root[QStringLiteral("networkObjects")] = networkObjects;
+		file.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
+		file.close();
+
+		QMessageBox::information(this, tr("Export completed"),
+								 tr("Successfully exported locations and computers to JSON."));
+		return;
+	}
+
+	// Export CSV with UTF-8 BOM for clean Vietnamese display in Excel
+	QHash<NetworkObject::Uid, QString> locationNames;
+	for (const auto& val : networkObjects)
+	{
+		const NetworkObject obj(val.toObject());
+		if (obj.type() == NetworkObject::Type::Location)
+		{
+			locationNames.insert(obj.uid(), obj.name());
+		}
+	}
+
+	auto csvEscape = [](QString v) -> QString {
+		if (v.contains(QLatin1Char(',')) || v.contains(QLatin1Char('"')) || v.contains(QLatin1Char('\n')))
+		{
+			v.replace(QLatin1Char('"'), QStringLiteral("\"\""));
+			return QLatin1Char('"') + v + QLatin1Char('"');
+		}
+		return v;
+	};
+
+	QByteArray out;
+	out.append("\xEF\xBB\xBF"); // UTF-8 BOM
+	out.append("Location,Name,HostAddress,MacAddress\r\n");
+
+	int exportedCount = 0;
+	for (const auto& val : networkObjects)
+	{
+		const NetworkObject obj(val.toObject());
+		if (obj.type() == NetworkObject::Type::Host)
+		{
+			const QString locName = locationNames.value(obj.parentUid());
+			const QString row = QStringLiteral("%1,%2,%3,%4\r\n")
+									.arg(csvEscape(locName),
+										 csvEscape(obj.name()),
+										 csvEscape(obj.hostAddress()),
+										 csvEscape(obj.macAddress()));
+			out.append(row.toUtf8());
+			++exportedCount;
+		}
+	}
+
+	file.write(out);
+	file.close();
+
+	QMessageBox::information(this, tr("Export completed"),
+							 tr("Successfully exported %1 computer(s) to CSV.").arg(exportedCount));
 }
 
 
