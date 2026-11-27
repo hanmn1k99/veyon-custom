@@ -21,7 +21,6 @@ find "$BLD/plugins" -name '*.dll' -exec cp {} "$DIST/plugins/" \;
 
 # Compile Vietnamese translation (.ts -> .qm) for Master, Configurator and all custom plugins
 lrelease "$SRC/translations/veyon_vi.ts" -qm "$DIST/translations/veyon_vi.qm"
-cp "$DIST/translations/veyon_vi.qm" "$DIST/translations/veyon_vi_VN.qm"
 
 windeployqt6 --no-translations --no-opengl-sw --dir "$DIST" \
     "$DIST/veyon-master.exe" "$DIST/veyon-core.dll" "$DIST/plugins/"*.dll
@@ -45,6 +44,7 @@ cp "$SRC/COPYING" "$DIST/LICENSE.TXT"
 cp "$SRC/README.md" "$DIST/README.TXT"
 cp "$SRC/3rdparty/interception/"* "$DIST/interception/"
 cp "$SRC/nsis/"*.bmp "$SRC/nsis/"*.ico "$DIST/nsis/"
+cp "$SRC/master/data/veyon-master.ico" "$DIST/nsis/veyon-master.ico"
 cp "$BLD/nsis/veyon.nsi" "$DIST/veyon.nsi"
 
 if [ -f "$ROOT/HDSD.md" ]; then

@@ -44,7 +44,7 @@ Nếu bạn quan tâm đến việc dịch Veyon thành ngôn ngữ bản địa
         </message>
         <message>
             <source>About Veyon %1</source>
-            <translation type="unfinished" />
+            <translation>Giới thiệu Veyon %1</translation>
         </message>
     </context>
     <context>
@@ -55,7 +55,7 @@ Nếu bạn quan tâm đến việc dịch Veyon thành ngôn ngữ bản địa
         </message>
         <message>
             <source>Restrict access to members of specific user groups</source>
-            <translation type="unfinished" />
+            <translation>Giới hạn quyền truy cập cho thành viên của các nhóm người dùng cụ thể</translation>
         </message>
         <message>
             <source>Test</source>
@@ -687,7 +687,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Builtin directory</source>
-            <translation type="unfinished" />
+            <translation>Danh mục phòng máy tích hợp sẵn</translation>
         </message>
         <message>
             <source>Computers</source>
@@ -699,19 +699,19 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Add new computer</source>
-            <translation type="unfinished" />
+            <translation>Thêm máy tính mới</translation>
         </message>
         <message>
             <source>Remove selected computer</source>
-            <translation type="unfinished" />
+            <translation>Xóa máy tính đang chọn</translation>
         </message>
         <message>
             <source>Move selected computer up</source>
-            <translation type="unfinished" />
+            <translation>Di chuyển máy tính lên</translation>
         </message>
         <message>
             <source>Move selected computer down</source>
-            <translation type="unfinished" />
+            <translation>Di chuyển máy tính xuống</translation>
         </message>
         <message>
             <source>Name</source>
@@ -727,19 +727,19 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Add new location</source>
-            <translation type="unfinished" />
+            <translation>Thêm phòng máy mới</translation>
         </message>
         <message>
             <source>Remove selected location</source>
-            <translation type="unfinished" />
+            <translation>Xóa phòng máy đang chọn</translation>
         </message>
         <message>
             <source>Move selected location up</source>
-            <translation type="unfinished" />
+            <translation>Di chuyển phòng máy lên</translation>
         </message>
         <message>
             <source>Move selected location down</source>
-            <translation type="unfinished" />
+            <translation>Di chuyển phòng máy xuống</translation>
         </message>
         <message>
             <source>The import of CSV files is possible through the command line interface. For more information, see the &lt;a href="https://docs.veyon.io/en/latest/admin/cli.html#network-object-directory"&gt;online documentation&lt;/a&gt;.</source>
@@ -747,11 +747,11 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>New location</source>
-            <translation type="unfinished" />
+            <translation>Phòng máy mới</translation>
         </message>
         <message>
             <source>New computer</source>
-            <translation type="unfinished" />
+            <translation>Máy tính mới</translation>
         </message>
         <message>
             <source>Import CSV/JSON...</source>
@@ -1244,31 +1244,31 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>ComputerSelectPanel</name>
         <message>
             <source>Search computers</source>
-            <translation type="unfinished" />
+            <translation>Tìm kiếm máy tính</translation>
         </message>
         <message>
             <source>Add location</source>
-            <translation type="unfinished" />
+            <translation>Thêm phòng máy</translation>
         </message>
         <message>
             <source>Save computer/user list</source>
-            <translation type="unfinished" />
+            <translation>Lưu danh sách máy tính/người dùng</translation>
         </message>
         <message>
             <source>Select output filename</source>
-            <translation type="unfinished" />
+            <translation>Chọn tên tệp xuất</translation>
         </message>
         <message>
             <source>CSV files (*.csv)</source>
-            <translation type="unfinished" />
+            <translation>Tệp CSV (*.csv)</translation>
         </message>
         <message>
             <source>File error</source>
-            <translation type="unfinished" />
+            <translation>Lỗi tệp tin</translation>
         </message>
         <message>
             <source>Could not write the computer and users list to %1! Please check the file access permissions.</source>
-            <translation type="unfinished" />
+            <translation>Không thể ghi danh sách máy tính và người dùng vào %1! Vui lòng kiểm tra quyền ghi tệp.</translation>
         </message>
     </context>
     <context>
@@ -1380,47 +1380,47 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>DemoConfigurationPage</name>
         <message>
             <source>Demo server</source>
-            <translation type="unfinished" />
+            <translation>Máy chủ trình chiếu</translation>
         </message>
         <message>
             <source>Tunables</source>
-            <translation type="unfinished" />
+            <translation>Tinh chỉnh hiệu năng</translation>
         </message>
         <message>
             <source> s</source>
-            <translation type="unfinished" />
+            <translation> giây</translation>
         </message>
         <message>
             <source>Update interval</source>
-            <translation type="unfinished" />
+            <translation>Chu kỳ cập nhật</translation>
         </message>
         <message>
             <source> MB</source>
-            <translation type="unfinished" />
+            <translation> MB</translation>
         </message>
         <message>
             <source> ms</source>
-            <translation type="unfinished" />
+            <translation> ms</translation>
         </message>
         <message>
             <source>Slow down thumbnail updates while demo is running</source>
-            <translation type="unfinished" />
+            <translation>Giảm tần suất cập nhật ảnh thu nhỏ khi đang trình chiếu</translation>
         </message>
         <message>
             <source>Memory limit</source>
-            <translation type="unfinished" />
+            <translation>Giới hạn bộ nhớ</translation>
         </message>
         <message>
             <source>Key frame interval</source>
-            <translation type="unfinished" />
+            <translation>Chu kỳ khung hình chính</translation>
         </message>
         <message>
             <source>Bandwidth limit</source>
-            <translation type="unfinished" />
+            <translation>Giới hạn băng thông</translation>
         </message>
         <message>
             <source> MB/s</source>
-            <translation type="unfinished" />
+            <translation> MB/s</translation>
         </message>
     </context>
     <context>
@@ -1431,67 +1431,67 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Stop demo</source>
-            <translation type="unfinished" />
+            <translation>Dừng trình chiếu</translation>
         </message>
         <message>
             <source>Share your screen or allow a user to share his screen with other users.</source>
-            <translation type="unfinished" />
+            <translation>Chia sẻ màn hình giáo viên hoặc cho phép một học sinh chia sẻ màn hình với cả lớp.</translation>
         </message>
         <message>
             <source>Full screen demo</source>
-            <translation type="unfinished" />
+            <translation>Trình chiếu toàn màn hình</translation>
         </message>
         <message>
             <source>Window demo</source>
-            <translation type="unfinished" />
+            <translation>Trình chiếu dạng cửa sổ</translation>
         </message>
         <message>
             <source>Share your own screen in fullscreen mode</source>
-            <translation type="unfinished" />
+            <translation>Chia sẻ màn hình của bạn (toàn màn hình)</translation>
         </message>
         <message>
             <source>In this mode your screen is being displayed in full screen mode on all computers while the input devices of the users are locked.</source>
-            <translation type="unfinished" />
+            <translation>Hiển thị toàn màn hình giáo viên lên tất cả máy học sinh và khóa bàn phím/chuột học sinh.</translation>
         </message>
         <message>
             <source>Share your own screen in a window</source>
-            <translation type="unfinished" />
+            <translation>Chia sẻ màn hình của bạn (dạng cửa sổ)</translation>
         </message>
         <message>
             <source>In this mode your screen being displayed in a window on all computers. The users are able to switch to other windows as needed.</source>
-            <translation type="unfinished" />
+            <translation>Hiển thị màn hình giáo viên trong một cửa sổ để học sinh có thể vừa xem vừa thực hành.</translation>
         </message>
         <message>
             <source>Share selected user's screen in fullscreen mode</source>
-            <translation type="unfinished" />
+            <translation>Chia sẻ màn hình học sinh đang chọn (toàn màn hình)</translation>
         </message>
         <message>
             <source>In this mode the screen of the selected user is being displayed in full screen mode on all computers while the input devices of the users are locked.</source>
-            <translation type="unfinished" />
+            <translation>Hiển thị toàn màn hình của học sinh đang chọn lên cả lớp và khóa thao tác.</translation>
         </message>
         <message>
             <source>Share selected user's screen in a window</source>
-            <translation type="unfinished" />
+            <translation>Chia sẻ màn hình học sinh đang chọn (dạng cửa sổ)</translation>
         </message>
         <message>
             <source>In this mode the screen of the selected user being displayed in a window on all computers. The users are able to switch to other windows as needed.</source>
-            <translation type="unfinished" />
+            <translation>Hiển thị màn hình của học sinh đang chọn trong cửa sổ lên cả lớp.</translation>
         </message>
         <message>
             <source>Please select a user screen to share.</source>
-            <translation type="unfinished" />
+            <translation>Vui lòng chọn một màn hình học sinh để chia sẻ.</translation>
         </message>
         <message>
             <source>Please select only one user screen to share.</source>
-            <translation type="unfinished" />
+            <translation>Vui lòng chỉ chọn một màn hình học sinh để chia sẻ.</translation>
         </message>
         <message>
             <source>All screens</source>
-            <translation type="unfinished" />
+            <translation>Tất cả màn hình</translation>
         </message>
         <message>
             <source>Give a demonstration by screen broadcasting</source>
-            <translation type="unfinished" />
+            <translation>Trình chiếu màn hình cho cả lớp</translation>
         </message>
     </context>
     <context>
@@ -1521,11 +1521,11 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>DesktopServicesConfigurationPage</name>
         <message>
             <source>Applications &amp; websites</source>
-            <translation type="unfinished" />
+            <translation>Ứng dụng &amp; Trang web</translation>
         </message>
         <message>
             <source>Predefined applications</source>
-            <translation type="unfinished" />
+            <translation>Ứng dụng cài sẵn</translation>
         </message>
         <message>
             <source>Name</source>
@@ -1533,58 +1533,58 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Path</source>
-            <translation type="unfinished" />
+            <translation>Đường dẫn</translation>
         </message>
         <message>
             <source>Add new application</source>
-            <translation type="unfinished" />
+            <translation>Thêm ứng dụng mới</translation>
         </message>
         <message>
             <source>Remove selected application</source>
-            <translation type="unfinished" />
+            <translation>Xóa ứng dụng đang chọn</translation>
         </message>
         <message>
             <source>Predefined websites</source>
-            <translation type="unfinished" />
+            <translation>Trang web cài sẵn</translation>
         </message>
         <message>
             <source>Add new website</source>
-            <translation type="unfinished" />
+            <translation>Thêm trang web mới</translation>
         </message>
         <message>
             <source>Remove selected website</source>
-            <translation type="unfinished" />
+            <translation>Xóa trang web đang chọn</translation>
         </message>
         <message>
             <source>URL</source>
-            <translation type="unfinished" />
+            <translation>Địa chỉ URL</translation>
         </message>
         <message>
             <source>New application</source>
-            <translation type="unfinished" />
+            <translation>Ứng dụng mới</translation>
         </message>
         <message>
             <source>New website</source>
-            <translation type="unfinished" />
+            <translation>Trang web mới</translation>
         </message>
     </context>
     <context>
         <name>DesktopServicesFeaturePlugin</name>
         <message>
             <source>Start application</source>
-            <translation type="unfinished" />
+            <translation>Mở ứng dụng</translation>
         </message>
         <message>
             <source>Click this button to start an application on all computers.</source>
-            <translation type="unfinished" />
+            <translation>Bấm nút này để mở ứng dụng trên tất cả máy tính.</translation>
         </message>
         <message>
             <source>Open website</source>
-            <translation type="unfinished" />
+            <translation>Mở trang web</translation>
         </message>
         <message>
             <source>Click this button to open a website on all computers.</source>
-            <translation type="unfinished" />
+            <translation>Bấm nút này để mở trang web trên tất cả máy tính.</translation>
         </message>
         <message>
             <source>Start application "%1"</source>
@@ -1592,7 +1592,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Custom application</source>
-            <translation type="unfinished" />
+            <translation>Ứng dụng tùy chỉnh</translation>
         </message>
         <message>
             <source>Open website "%1"</source>
@@ -1600,11 +1600,11 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Custom website</source>
-            <translation type="unfinished" />
+            <translation>Trang web tùy chỉnh</translation>
         </message>
         <message>
             <source>Start apps and open websites in user sessions</source>
-            <translation type="unfinished" />
+            <translation>Mở ứng dụng và trang web trên máy học sinh</translation>
         </message>
         <message>
             <source>Quick Launch</source>
@@ -2016,135 +2016,135 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Settings for distributing files</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt gửi tệp xuống máy học sinh</translation>
         </message>
         <message>
             <source>Allow master to choose the destination directory</source>
-            <translation type="unfinished" />
+            <translation>Cho phép giáo viên chọn thư mục đích</translation>
         </message>
         <message>
             <source>Settings for collecting files</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt thu bài từ máy học sinh</translation>
         </message>
         <message>
             <source>No</source>
-            <translation type="unfinished" />
+            <translation>Không</translation>
         </message>
         <message>
             <source>Prefix filenames with grouping attribute</source>
-            <translation type="unfinished" />
+            <translation>Thêm tiền tố vào tên tệp theo thuộc tính gom nhóm</translation>
         </message>
         <message>
             <source>Store files in subdirectories based on the grouping attribute</source>
-            <translation type="unfinished" />
+            <translation>Lưu tệp vào thư mục con theo thuộc tính gom nhóm</translation>
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Không có</translation>
         </message>
         <message>
             <source>First part of user name</source>
-            <translation type="unfinished" />
+            <translation>Phần đầu tên người dùng</translation>
         </message>
         <message>
             <source>Last part of user name</source>
-            <translation type="unfinished" />
+            <translation>Phần cuối tên người dùng</translation>
         </message>
         <message>
             <source>Collect all files from configured source directory</source>
-            <translation type="unfinished" />
+            <translation>Thu toàn bộ tệp từ thư mục nguồn đã cấu hình</translation>
         </message>
         <message>
             <source>Prompt user for folder to collect</source>
-            <translation type="unfinished" />
+            <translation>Hỏi người dùng chọn thư mục cần thu</translation>
         </message>
         <message>
             <source>Prompt user for files to collect</source>
-            <translation type="unfinished" />
+            <translation>Hỏi người dùng chọn tệp cần thu</translation>
         </message>
         <message>
             <source>Grouping attribute 3:</source>
-            <translation type="unfinished" />
+            <translation>Thuộc tính nhóm 3:</translation>
         </message>
         <message>
             <source>Destination directory:</source>
-            <translation type="unfinished" />
+            <translation>Thư mục đích:</translation>
         </message>
         <message>
             <source>Store collected files in:</source>
-            <translation type="unfinished" />
+            <translation>Lưu tệp thu được vào:</translation>
         </message>
         <message>
             <source>Group collected files:</source>
-            <translation type="unfinished" />
+            <translation>Gom nhóm tệp thu được:</translation>
         </message>
         <message>
             <source>Grouping attribute 1:</source>
-            <translation type="unfinished" />
+            <translation>Thuộc tính nhóm 1:</translation>
         </message>
         <message>
             <source>Grouping attribute 2:</source>
-            <translation type="unfinished" />
+            <translation>Thuộc tính nhóm 2:</translation>
         </message>
         <message>
             <source>Directly in the destination directory</source>
-            <translation type="unfinished" />
+            <translation>Trực tiếp trong thư mục đích</translation>
         </message>
         <message>
             <source>Subdirectory based on date &amp; time</source>
-            <translation type="unfinished" />
+            <translation>Thư mục con theo ngày &amp; giờ</translation>
         </message>
         <message>
             <source>Subdirectory with name entered by the collecting user</source>
-            <translation type="unfinished" />
+            <translation>Thư mục con theo tên giáo viên nhập</translation>
         </message>
         <message>
             <source>Files to collect:</source>
-            <translation type="unfinished" />
+            <translation>Loại tệp cần thu:</translation>
         </message>
         <message>
             <source>Files to exclude:</source>
-            <translation type="unfinished" />
+            <translation>Loại tệp loại trừ:</translation>
         </message>
         <message>
             <source>e.g. *.lnk or *.desktop</source>
-            <translation type="unfinished" />
+            <translation>vd: *.lnk hoặc *.desktop</translation>
         </message>
         <message>
             <source>Collect files recursively</source>
-            <translation type="unfinished" />
+            <translation>Thu tệp cả trong thư mục con</translation>
         </message>
         <message>
             <source>Destination directory (remote):</source>
-            <translation type="unfinished" />
+            <translation>Thư mục đích (máy học sinh):</translation>
         </message>
         <message>
             <source>Default source directory:</source>
-            <translation type="unfinished" />
+            <translation>Thư mục nguồn mặc định:</translation>
         </message>
         <message>
             <source>Source directory (remote):</source>
-            <translation type="unfinished" />
+            <translation>Thư mục nguồn (máy học sinh):</translation>
         </message>
         <message>
             <source>User login name</source>
-            <translation type="unfinished" />
+            <translation>Tên đăng nhập</translation>
         </message>
         <message>
             <source>Full name of user</source>
-            <translation type="unfinished" />
+            <translation>Họ và tên người dùng</translation>
         </message>
         <message>
             <source>Device name</source>
-            <translation type="unfinished" />
+            <translation>Tên máy tính</translation>
         </message>
         <message>
             <source>Remember last source directory</source>
-            <translation type="unfinished" />
+            <translation>Nhớ thư mục nguồn gần nhất</translation>
         </message>
         <message>
             <source>Create destination directory if it does not exist</source>
-            <translation type="unfinished" />
+            <translation>Tự tạo thư mục đích nếu chưa tồn tại</translation>
         </message>
     </context>
     <context>
@@ -2205,23 +2205,23 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>FileTransferPlugin</name>
         <message>
             <source>Distribute</source>
-            <translation type="unfinished" />
+            <translation>Gửi tệp</translation>
         </message>
         <message>
             <source>Click this button to distribute files from your computer to all computers.</source>
-            <translation type="unfinished" />
+            <translation>Gửi tệp từ máy giáo viên xuống tất cả máy học sinh.</translation>
         </message>
         <message>
             <source>Collect</source>
-            <translation type="unfinished" />
+            <translation>Thu bài</translation>
         </message>
         <message>
             <source>Click this button to collect files from all computers to your computer.</source>
-            <translation type="unfinished" />
+            <translation>Thu tệp bài làm từ các máy học sinh về máy giáo viên.</translation>
         </message>
         <message>
             <source>Select one or more files to transfer</source>
-            <translation type="unfinished" />
+            <translation>Chọn một hoặc nhiều tệp để truyền</translation>
         </message>
         <message>
             <source>File transfer</source>
@@ -2229,47 +2229,47 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Received file %1.</source>
-            <translation type="unfinished" />
+            <translation>Đã nhận tệp %1.</translation>
         </message>
         <message>
             <source>The file %1 is to be collected, but is still open in an application.</source>
-            <translation type="unfinished" />
+            <translation>Tệp %1 đang cần thu nhưng vẫn đang được mở bởi một ứng dụng.</translation>
         </message>
         <message>
             <source>The file %1 is to be collected, but is still open in the application &lt;b&gt;%2&lt;/b&gt;.</source>
-            <translation type="unfinished" />
+            <translation>Tệp %1 đang cần thu nhưng vẫn đang mở trong &lt;b&gt;%2&lt;/b&gt;.</translation>
         </message>
         <message>
             <source>Please save your changes and close the program so that the transfer can be completed.</source>
-            <translation type="unfinished" />
+            <translation>Vui lòng lưu thay đổi và đóng chương trình để hoàn tất việc thu bài.</translation>
         </message>
         <message>
             <source>Are you sure you want to skip transferring the file %1?</source>
-            <translation type="unfinished" />
+            <translation>Bạn có chắc muốn bỏ qua tệp %1 không?</translation>
         </message>
         <message>
             <source>Could not receive the file because the destination directory is invalid.</source>
-            <translation type="unfinished" />
+            <translation>Không thể nhận tệp vì thư mục đích không hợp lệ.</translation>
         </message>
         <message>
             <source>Could not receive the file because the destination directory could not be created.</source>
-            <translation type="unfinished" />
+            <translation>Không thể nhận tệp vì không tạo được thư mục đích.</translation>
         </message>
         <message>
             <source>Could not receive the file because its name is invalid.</source>
-            <translation type="unfinished" />
+            <translation>Không thể nhận tệp vì tên tệp không hợp lệ.</translation>
         </message>
         <message>
             <source>Could not receive file %1 as it already exists.</source>
-            <translation type="unfinished" />
+            <translation>Không thể nhận tệp %1 vì tệp đã tồn tại.</translation>
         </message>
         <message>
             <source>Could not receive file %1 as it could not be opened for writing!</source>
-            <translation type="unfinished" />
+            <translation>Không thể nhận tệp %1 vì không thể mở để ghi!</translation>
         </message>
         <message>
             <source>Transfer files between computers</source>
-            <translation type="unfinished" />
+            <translation>Truyền tệp giữa các máy tính</translation>
         </message>
     </context>
     <context>
@@ -2280,7 +2280,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Use system language setting</source>
-            <translation type="unfinished" />
+            <translation>Mặc định (Tiếng Việt)</translation>
         </message>
         <message>
             <source>Language:</source>
@@ -2292,7 +2292,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Native</source>
-            <translation type="unfinished" />
+            <translation>Giao diện Windows gốc</translation>
         </message>
         <message>
             <source>Authentication</source>
@@ -2324,11 +2324,11 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Update interval:</source>
-            <translation type="unfinished" />
+            <translation>Chu kỳ cập nhật:</translation>
         </message>
         <message>
             <source> seconds</source>
-            <translation type="unfinished" />
+            <translation> giây</translation>
         </message>
         <message>
             <source>Logging</source>
@@ -2340,31 +2340,31 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Log level</source>
-            <translation type="unfinished" />
+            <translation>Mức độ ghi nhật ký</translation>
         </message>
         <message>
             <source>Nothing</source>
-            <translation type="unfinished" />
+            <translation>Tắt ghi log</translation>
         </message>
         <message>
             <source>Only critical messages</source>
-            <translation type="unfinished" />
+            <translation>Chỉ lỗi nghiêm trọng</translation>
         </message>
         <message>
             <source>Errors and critical messages</source>
-            <translation type="unfinished" />
+            <translation>Lỗi và lỗi nghiêm trọng</translation>
         </message>
         <message>
             <source>Warnings and errors</source>
-            <translation type="unfinished" />
+            <translation>Cảnh báo và lỗi</translation>
         </message>
         <message>
             <source>Information, warnings and errors</source>
-            <translation type="unfinished" />
+            <translation>Thông tin, cảnh báo và lỗi</translation>
         </message>
         <message>
             <source>Debug messages and everything else</source>
-            <translation type="unfinished" />
+            <translation>Chi tiết gỡ lỗi (Debug)</translation>
         </message>
         <message>
             <source>x</source>
@@ -2372,7 +2372,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Rotate log files</source>
-            <translation type="unfinished" />
+            <translation>Xoay vòng tệp log</translation>
         </message>
         <message>
             <source> MB</source>
@@ -2380,15 +2380,15 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Limit log file size</source>
-            <translation type="unfinished" />
+            <translation>Giới hạn dung lượng tệp log</translation>
         </message>
         <message>
             <source>Log to standard error output</source>
-            <translation type="unfinished" />
+            <translation>Ghi log ra stderr</translation>
         </message>
         <message>
             <source>Write to logging system of operating system</source>
-            <translation type="unfinished" />
+            <translation>Ghi vào nhật ký hệ thống Windows</translation>
         </message>
         <message>
             <source>Clear all log files</source>
@@ -2396,47 +2396,47 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Authentication is set up properly on this computer.</source>
-            <translation type="unfinished" />
+            <translation>Xác thực đã được thiết lập chính xác trên máy tính này.</translation>
         </message>
         <message>
             <source>Authentication keys are not set up properly on this computer.</source>
-            <translation type="unfinished" />
+            <translation>Khóa xác thực chưa được thiết lập đúng trên máy tính này.</translation>
         </message>
         <message>
             <source>Veyon service</source>
-            <translation type="unfinished" />
+            <translation>Dịch vụ Veyon</translation>
         </message>
         <message>
             <source>The Veyon service needs to be stopped temporarily in order to remove the log files. Continue?</source>
-            <translation type="unfinished" />
+            <translation>Cần tạm dừng dịch vụ Veyon để xóa các tệp log. Tiếp tục?</translation>
         </message>
         <message>
             <source>Log files cleared</source>
-            <translation type="unfinished" />
+            <translation>Đã xóa tệp log</translation>
         </message>
         <message>
             <source>All log files were cleared successfully.</source>
-            <translation type="unfinished" />
+            <translation>Đã xóa toàn bộ tệp log thành công.</translation>
         </message>
         <message>
             <source>Error</source>
-            <translation type="unfinished" />
+            <translation>Lỗi</translation>
         </message>
         <message>
             <source>Could not remove all log files.</source>
-            <translation type="unfinished" />
+            <translation>Không thể xóa toàn bộ tệp log.</translation>
         </message>
         <message>
             <source>Authentication test</source>
-            <translation type="unfinished" />
+            <translation>Kiểm tra xác thực</translation>
         </message>
         <message>
             <source>User groups</source>
-            <translation type="unfinished" />
+            <translation>Nhóm người dùng</translation>
         </message>
         <message>
             <source>Include user groups from domain</source>
-            <translation type="unfinished" />
+            <translation>Bao gồm nhóm người dùng từ Domain</translation>
         </message>
         <message>
             <source>Missing user groups backend</source>
@@ -2444,7 +2444,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>No user groups plugin was found. Please check your installation!</source>
-            <translation type="unfinished" />
+            <translation>Không tìm thấy plugin nhóm người dùng. Vui lòng kiểm tra lại bản cài đặt!</translation>
         </message>
         <message>
             <source>Color scheme:</source>
@@ -3247,11 +3247,11 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>LocationDialog</name>
         <message>
             <source>Select location</source>
-            <translation type="unfinished" />
+            <translation>Chọn phòng máy</translation>
         </message>
         <message>
             <source>enter search filter...</source>
-            <translation type="unfinished" />
+            <translation>nhập từ khóa tìm kiếm...</translation>
         </message>
     </context>
     <context>
@@ -3273,7 +3273,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         <name>MainWindow</name>
         <message>
             <source>Veyon Configurator</source>
-            <translation type="unfinished" />
+            <translation>Cấu hình Veyon</translation>
         </message>
         <message>
             <source>General</source>
@@ -3293,19 +3293,19 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>&amp;File</source>
-            <translation type="unfinished" />
+            <translation>&amp;Tệp</translation>
         </message>
         <message>
             <source>&amp;Help</source>
-            <translation type="unfinished" />
+            <translation>&amp;Trợ giúp</translation>
         </message>
         <message>
             <source>&amp;View</source>
-            <translation type="unfinished" />
+            <translation>&amp;Hiển thị</translation>
         </message>
         <message>
             <source>&amp;Quit</source>
-            <translation type="unfinished" />
+            <translation>&amp;Thoát</translation>
         </message>
         <message>
             <source>Ctrl+Q</source>
@@ -3313,7 +3313,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>&amp;Save settings to file</source>
-            <translation type="unfinished" />
+            <translation>&amp;Lưu cấu hình ra tệp</translation>
         </message>
         <message>
             <source>Save settings to file</source>
@@ -3325,7 +3325,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>L&amp;oad settings from file</source>
-            <translation type="unfinished" />
+            <translation>&amp;Tải cấu hình từ tệp</translation>
         </message>
         <message>
             <source>Ctrl+O</source>
@@ -3337,7 +3337,7 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>About Qt</source>
-            <translation type="unfinished" />
+            <translation>Giới thiệu Qt</translation>
         </message>
         <message>
             <source>Reset configuration</source>
@@ -3345,19 +3345,19 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>&amp;Standard</source>
-            <translation type="unfinished" />
+            <translation>&amp;Cơ bản</translation>
         </message>
         <message>
             <source>&amp;Advanced</source>
-            <translation type="unfinished" />
+            <translation>&amp;Nâng cao</translation>
         </message>
         <message>
             <source>Adjust size of computer icons automatically</source>
-            <translation type="unfinished" />
+            <translation>Tự động điều chỉnh kích thước màn hình thu nhỏ</translation>
         </message>
         <message>
             <source>Auto</source>
-            <translation type="unfinished" />
+            <translation>Tự động</translation>
         </message>
         <message>
             <source>About</source>
@@ -3365,43 +3365,43 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Search users and computers</source>
-            <translation type="unfinished" />
+            <translation>Tìm học sinh hoặc tên máy...</translation>
         </message>
         <message>
             <source>Align computers to grid</source>
-            <translation type="unfinished" />
+            <translation>Sắp xếp máy theo lưới</translation>
         </message>
         <message>
             <source>Only show powered on computers</source>
-            <translation type="unfinished" />
+            <translation>Chỉ hiển thị máy đang bật</translation>
         </message>
         <message>
             <source>Locations &amp;&amp; computers</source>
-            <translation type="unfinished" />
+            <translation>Phòng máy &amp;&amp; Máy tính</translation>
         </message>
         <message>
             <source>Screenshots</source>
-            <translation type="unfinished" />
+            <translation>Ảnh chụp màn hình</translation>
         </message>
         <message>
             <source>Slideshow</source>
-            <translation type="unfinished" />
+            <translation>Trình chiếu luân phiên</translation>
         </message>
         <message>
             <source>Spotlight</source>
-            <translation type="unfinished" />
+            <translation>Tiêu điểm (Spotlight)</translation>
         </message>
         <message>
             <source>Only show computers with logged on users</source>
-            <translation type="unfinished" />
+            <translation>Chỉ hiển thị máy có người đang đăng nhập</translation>
         </message>
         <message>
             <source>Veyon Configurator %1</source>
-            <translation type="unfinished" />
+            <translation>Cấu hình Veyon %1</translation>
         </message>
         <message>
             <source>Apply configuration (%1)</source>
-            <translation type="unfinished" />
+            <translation>Áp dụng cấu hình (%1)</translation>
         </message>
         <message>
             <source>Load settings from file</source>
@@ -3409,39 +3409,39 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>JSON files (*.json)</source>
-            <translation type="unfinished" />
+            <translation>Tệp JSON (*.json)</translation>
         </message>
         <message>
             <source>Could not open the file %1 for reading: %2</source>
-            <translation type="unfinished" />
+            <translation>Không thể mở tệp %1 để đọc: %2</translation>
         </message>
         <message>
             <source>The file %1 does not contain valid settings.</source>
-            <translation type="unfinished" />
+            <translation>Tệp %1 không chứa cấu hình hợp lệ.</translation>
         </message>
         <message>
             <source>Could not open the file %1 for writing: %2</source>
-            <translation type="unfinished" />
+            <translation>Không thể mở tệp %1 để ghi: %2</translation>
         </message>
         <message>
             <source>Could not write the settings to the file %1.</source>
-            <translation type="unfinished" />
+            <translation>Không thể ghi cấu hình vào tệp %1.</translation>
         </message>
         <message>
             <source>Do you really want to reset the local configuration and revert all settings to their defaults?</source>
-            <translation type="unfinished" />
+            <translation>Bạn có chắc muốn khôi phục toàn bộ cấu hình về mặc định không?</translation>
         </message>
         <message>
             <source>Unsaved settings</source>
-            <translation type="unfinished" />
+            <translation>Cấu hình chưa được lưu</translation>
         </message>
         <message>
             <source>There are unsaved settings. Quit anyway?</source>
-            <translation type="unfinished" />
+            <translation>Có thay đổi chưa được lưu. Bạn vẫn muốn thoát?</translation>
         </message>
         <message>
             <source>Insufficient privileges</source>
-            <translation type="unfinished" />
+            <translation>Không đủ quyền quản trị</translation>
         </message>
         <message>
             <source>Could not start with administrative privileges. Please make sure a sudo-like program is installed for your desktop environment! The program will be run with normal user privileges.</source>
@@ -3449,19 +3449,19 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>Configuration not writable</source>
-            <translation type="unfinished" />
+            <translation>Không thể ghi cấu hình</translation>
         </message>
         <message>
             <source>The local configuration backend reported that the configuration is not writable! Please run Veyon Configurator with higher privileges.</source>
-            <translation type="unfinished" />
+            <translation>Không có quyền ghi cấu hình! Vui lòng chạy Veyon Configurator bằng quyền Administrator.</translation>
         </message>
         <message>
             <source>Authentication impossible</source>
-            <translation type="unfinished" />
+            <translation>Không thể xác thực</translation>
         </message>
         <message>
             <source>No authentication key files were found or your current ones are outdated. Please create new key files using Veyon Configurator. Alternatively set up logon authentication using Veyon Configurator. Otherwise you won't be able to access computers using Veyon.</source>
-            <translation type="unfinished" />
+            <translation>Chưa có tệp khóa xác thực hoặc khóa đã cũ. Vui lòng mở Veyon Configurator để tạo cặp khóa mới hoặc thiết lập xác thực đăng nhập.</translation>
         </message>
         <message>
             <source>Access denied</source>
@@ -3469,15 +3469,15 @@ Make sure that the names of the keys belonging to each other are identical on al
         </message>
         <message>
             <source>According to the local configuration you're not allowed to access computers in the network. Please log in with a different account or let your system administrator check the local configuration.</source>
-            <translation type="unfinished" />
+            <translation>Tài khoản hiện tại không được phép truy cập các máy tính trong mạng. Vui lòng kiểm tra cấu hình quyền truy cập.</translation>
         </message>
         <message>
             <source>Feature active</source>
-            <translation type="unfinished" />
+            <translation>Tính năng đang hoạt động</translation>
         </message>
         <message>
             <source>The feature "%1" is still active. Please stop it before closing Veyon.</source>
-            <translation type="unfinished" />
+            <translation>Tính năng "%1" vẫn đang bật. Vui lòng tắt trước khi đóng Veyon.</translation>
         </message>
         <message>
             <source>Use custom computer arrangement.
@@ -3487,34 +3487,34 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Load computer positions</source>
-            <translation type="unfinished" />
+            <translation>Tải sơ đồ vị trí máy</translation>
         </message>
         <message>
             <source>Save computer positions</source>
-            <translation type="unfinished" />
+            <translation>Lưu sơ đồ vị trí máy</translation>
         </message>
     </context>
     <context>
         <name>MasterConfigurationPage</name>
         <message>
             <source>Basic settings</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt cơ bản</translation>
         </message>
         <message>
             <source>Directories</source>
-            <translation type="unfinished" />
+            <translation>Thư mục lưu trữ</translation>
         </message>
         <message>
             <source>User configuration</source>
-            <translation type="unfinished" />
+            <translation>Cấu hình người dùng</translation>
         </message>
         <message>
             <source>Screenshots</source>
-            <translation type="unfinished" />
+            <translation>Ảnh chụp màn hình</translation>
         </message>
         <message>
             <source>Text color</source>
-            <translation type="unfinished" />
+            <translation>Màu chữ</translation>
         </message>
         <message>
             <source> ms</source>
@@ -3522,7 +3522,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Background color</source>
-            <translation type="unfinished" />
+            <translation>Màu nền</translation>
         </message>
         <message>
             <source> px</source>
@@ -3530,115 +3530,115 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Auto</source>
-            <translation type="unfinished" />
+            <translation>Tự động</translation>
         </message>
         <message>
             <source>Computer and user name</source>
-            <translation type="unfinished" />
+            <translation>Tên máy và tên người dùng</translation>
         </message>
         <message>
             <source>Only user name</source>
-            <translation type="unfinished" />
+            <translation>Chỉ tên người dùng</translation>
         </message>
         <message>
             <source>Only last part of user name</source>
-            <translation type="unfinished" />
+            <translation>Chỉ tên (phần cuối họ tên)</translation>
         </message>
         <message>
             <source>Only computer name</source>
-            <translation type="unfinished" />
+            <translation>Chỉ tên máy tính</translation>
         </message>
         <message>
             <source>User and computer name</source>
-            <translation type="unfinished" />
+            <translation>Tên người dùng và tên máy</translation>
         </message>
         <message>
             <source>Sort order</source>
-            <translation type="unfinished" />
+            <translation>Thứ tự sắp xếp</translation>
         </message>
         <message>
             <source>Highest</source>
-            <translation type="unfinished" />
+            <translation>Cao nhất</translation>
         </message>
         <message>
             <source>High</source>
-            <translation type="unfinished" />
+            <translation>Cao</translation>
         </message>
         <message>
             <source>Medium</source>
-            <translation type="unfinished" />
+            <translation>Trung bình</translation>
         </message>
         <message>
             <source>Low</source>
-            <translation type="unfinished" />
+            <translation>Thấp</translation>
         </message>
         <message>
             <source>Lowest</source>
-            <translation type="unfinished" />
+            <translation>Thấp nhất</translation>
         </message>
         <message>
             <source>Identify users in guest sessions</source>
-            <translation type="unfinished" />
+            <translation>Định danh học sinh ở tài khoản khách</translation>
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished" />
+            <translation>Không bao giờ</translation>
         </message>
         <message>
             <source>If login name matches</source>
-            <translation type="unfinished" />
+            <translation>Nếu khớp tên đăng nhập</translation>
         </message>
         <message>
             <source>If full name matches</source>
-            <translation type="unfinished" />
+            <translation>Nếu khớp họ tên</translation>
         </message>
         <message>
             <source>Guest</source>
-            <translation type="unfinished" />
+            <translation>Khách</translation>
         </message>
         <message>
             <source>Guest user identity extension</source>
-            <translation type="unfinished" />
+            <translation>Mở rộng tên người dùng khách</translation>
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Không</translation>
         </message>
         <message>
             <source>Prefix</source>
-            <translation type="unfinished" />
+            <translation>Tiền tố</translation>
         </message>
         <message>
             <source>Suffix</source>
-            <translation type="unfinished" />
+            <translation>Hậu tố</translation>
         </message>
         <message>
             <source>Behaviour</source>
-            <translation type="unfinished" />
+            <translation>Hành vi hoạt động</translation>
         </message>
         <message>
             <source>Program start</source>
-            <translation type="unfinished" />
+            <translation>Khi khởi động chương trình</translation>
         </message>
         <message>
             <source>Perform access control</source>
-            <translation type="unfinished" />
+            <translation>Kiểm tra quyền truy cập</translation>
         </message>
         <message>
             <source>Automatically select current location</source>
-            <translation type="unfinished" />
+            <translation>Tự động chọn phòng máy hiện tại</translation>
         </message>
         <message>
             <source>Automatically adjust computer icon size</source>
-            <translation type="unfinished" />
+            <translation>Tự động căn kích thước ảnh thu nhỏ</translation>
         </message>
         <message>
             <source>Automatically open computer select panel</source>
-            <translation type="unfinished" />
+            <translation>Tự động mở bảng chọn phòng máy</translation>
         </message>
         <message>
             <source>Computer locations</source>
-            <translation type="unfinished" />
+            <translation>Danh sách phòng máy</translation>
         </message>
         <message>
             <source>Show current location only</source>
@@ -3646,7 +3646,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Allow adding hidden locations manually</source>
-            <translation type="unfinished" />
+            <translation>Cho phép thêm phòng máy ẩn thủ công</translation>
         </message>
         <message>
             <source>Hide local computer</source>
@@ -3654,7 +3654,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Hide local session</source>
-            <translation type="unfinished" />
+            <translation>Ẩn phiên máy hiện tại</translation>
         </message>
         <message>
             <source>Hide empty locations</source>
@@ -3662,159 +3662,159 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Hide computer filter field</source>
-            <translation type="unfinished" />
+            <translation>Ẩn ô tìm kiếm máy tính</translation>
         </message>
         <message>
             <source>Modes and features</source>
-            <translation type="unfinished" />
+            <translation>Chế độ và tính năng</translation>
         </message>
         <message>
             <source>Enforce selected mode for client computers</source>
-            <translation type="unfinished" />
+            <translation>Áp dụng bắt buộc chế độ đang chọn cho máy học sinh</translation>
         </message>
         <message>
             <source>Actions such as rebooting or powering down computers</source>
-            <translation type="unfinished" />
+            <translation>Các thao tác như khởi động lại hoặc tắt máy</translation>
         </message>
         <message>
             <source>Show confirmation dialog for potentially unsafe actions</source>
-            <translation type="unfinished" />
+            <translation>Hỏi xác nhận trước các thao tác nguy hiểm</translation>
         </message>
         <message>
             <source>Feature on computer double click:</source>
-            <translation type="unfinished" />
+            <translation>Tính năng khi nháy đúp vào máy học sinh:</translation>
         </message>
         <message>
             <source>Open feature windows on the same screen as the main window</source>
-            <translation type="unfinished" />
+            <translation>Mở cửa sổ tính năng trên cùng màn hình với cửa sổ chính</translation>
         </message>
         <message>
             <source>Features</source>
-            <translation type="unfinished" />
+            <translation>Tính năng</translation>
         </message>
         <message>
             <source>All features</source>
-            <translation type="unfinished" />
+            <translation>Tất cả tính năng</translation>
         </message>
         <message>
             <source>Disabled features</source>
-            <translation type="unfinished" />
+            <translation>Tính năng bị ẩn / tắt</translation>
         </message>
         <message>
             <source>&lt;no feature&gt;</source>
-            <translation type="unfinished" />
+            <translation>&lt;không có&gt;</translation>
         </message>
         <message>
             <source>Always expand all locations</source>
-            <translation type="unfinished" />
+            <translation>Luôn mở rộng tất cả phòng máy</translation>
         </message>
         <message>
             <source>Configuration templates</source>
-            <translation type="unfinished" />
+            <translation>Mẫu cấu hình</translation>
         </message>
         <message>
             <source>Monitoring view</source>
-            <translation type="unfinished" />
+            <translation>Chế độ giám sát</translation>
         </message>
         <message>
             <source>Visibility mode</source>
-            <translation type="unfinished" />
+            <translation>Chế độ hiển thị</translation>
         </message>
         <message>
             <source>Aspect ratio</source>
-            <translation type="unfinished" />
+            <translation>Tỷ lệ khung hình</translation>
         </message>
         <message>
             <source>Normal</source>
-            <translation type="unfinished" />
+            <translation>Bình thường</translation>
         </message>
         <message>
             <source>Blurred</source>
-            <translation type="unfinished" />
+            <translation>Làm mờ</translation>
         </message>
         <message>
             <source>Hidden</source>
-            <translation type="unfinished" />
+            <translation>Ẩn</translation>
         </message>
         <message>
             <source>Grid spacing</source>
-            <translation type="unfinished" />
+            <translation>Khoảng cách lưới</translation>
         </message>
         <message>
             <source>Image quality</source>
-            <translation type="unfinished" />
+            <translation>Chất lượng hình ảnh</translation>
         </message>
         <message>
             <source>Display label</source>
-            <translation type="unfinished" />
+            <translation>Nhãn hiển thị</translation>
         </message>
         <message>
             <source>Refresh rate</source>
-            <translation type="unfinished" />
+            <translation>Tốc độ làm mới</translation>
         </message>
         <message>
             <source>Grid sizing mode</source>
-            <translation type="unfinished" />
+            <translation>Chế độ kích thước lưới</translation>
         </message>
         <message>
             <source>Full-length labels (scales down all thumbnails)</source>
-            <translation type="unfinished" />
+            <translation>Hiển thị đủ tên (thu nhỏ ảnh)</translation>
         </message>
         <message>
             <source>Maximized thumbnails (truncated labels)</source>
-            <translation type="unfinished" />
+            <translation>Phóng to ảnh tối đa (rút gọn tên)</translation>
         </message>
         <message>
             <source>Remote access</source>
-            <translation type="unfinished" />
+            <translation>Truy cập từ xa</translation>
         </message>
         <message>
             <source>Advanced</source>
-            <translation type="unfinished" />
+            <translation>Nâng cao</translation>
         </message>
         <message>
             <source>Computer name source</source>
-            <translation type="unfinished" />
+            <translation>Nguồn tên máy tính</translation>
         </message>
         <message>
             <source>Default</source>
-            <translation type="unfinished" />
+            <translation>Mặc định</translation>
         </message>
         <message>
             <source>Host address</source>
-            <translation type="unfinished" />
+            <translation>Địa chỉ máy / IP</translation>
         </message>
         <message>
             <source>Session client address</source>
-            <translation type="unfinished" />
+            <translation>Địa chỉ máy trạm phiên</translation>
         </message>
         <message>
             <source>Session client name</source>
-            <translation type="unfinished" />
+            <translation>Tên máy trạm phiên</translation>
         </message>
         <message>
             <source>Session host name</source>
-            <translation type="unfinished" />
+            <translation>Tên máy chủ phiên</translation>
         </message>
         <message>
             <source>Session metadata</source>
-            <translation type="unfinished" />
+            <translation>Siêu dữ liệu phiên</translation>
         </message>
         <message>
             <source>Full name of user</source>
-            <translation type="unfinished" />
+            <translation>Họ và tên người dùng</translation>
         </message>
         <message>
             <source>User login name</source>
-            <translation type="unfinished" />
+            <translation>Tên đăng nhập</translation>
         </message>
         <message>
             <source>Computer UID role</source>
-            <translation type="unfinished" />
+            <translation>Vai trò UID máy tính</translation>
         </message>
         <message>
             <source>Session meta data hash</source>
-            <translation type="unfinished" />
+            <translation>Mã băm siêu dữ liệu phiên</translation>
         </message>
     </context>
     <context>
@@ -3825,43 +3825,43 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>This mode allows you to monitor all computers at one or more locations.</source>
-            <translation type="unfinished" />
+            <translation>Chế độ này cho phép bạn giám sát tất cả máy tính trong một hoặc nhiều phòng máy.</translation>
         </message>
         <message>
             <source>Query application version of the server</source>
-            <translation type="unfinished" />
+            <translation>Truy vấn phiên bản máy chủ</translation>
         </message>
         <message>
             <source>Query active features</source>
-            <translation type="unfinished" />
+            <translation>Truy vấn các tính năng đang bật</translation>
         </message>
         <message>
             <source>Query properties of remotely available screens</source>
-            <translation type="unfinished" />
+            <translation>Truy vấn thông tin màn hình từ xa</translation>
         </message>
         <message>
             <source>Identify users</source>
-            <translation type="unfinished" />
+            <translation>Định danh học sinh</translation>
         </message>
         <message>
             <source>Click this button to ask the users in guest sessions on the selected computers to enter their names again.</source>
-            <translation type="unfinished" />
+            <translation>Yêu cầu học sinh nhập lại họ tên.</translation>
         </message>
         <message>
             <source>Identification request</source>
-            <translation type="unfinished" />
+            <translation>Yêu cầu nhập họ tên</translation>
         </message>
         <message>
             <source>Please enter your name:</source>
-            <translation type="unfinished" />
+            <translation>Vui lòng nhập họ và tên của bạn:</translation>
         </message>
         <message>
             <source>First name + last name</source>
-            <translation type="unfinished" />
+            <translation>Họ và tên</translation>
         </message>
         <message>
             <source>Builtin monitoring mode</source>
-            <translation type="unfinished" />
+            <translation>Chế độ giám sát tích hợp</translation>
         </message>
     </context>
     <context>
@@ -3986,7 +3986,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         <name>PowerControlFeaturePlugin</name>
         <message>
             <source>Power on a computer via Wake-on-LAN (WOL)</source>
-            <translation type="unfinished" />
+            <translation>Bật máy tính từ xa qua Wake-on-LAN (WOL)</translation>
         </message>
         <message>
             <source>Power on</source>
@@ -3994,7 +3994,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Click this button to power on all computers. This way you do not have to power on each computer by hand.</source>
-            <translation type="unfinished" />
+            <translation>Bấm để bật tất cả các máy tính từ xa.</translation>
         </message>
         <message>
             <source>Reboot</source>
@@ -4002,7 +4002,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Click this button to reboot all computers.</source>
-            <translation type="unfinished" />
+            <translation>Bấm để khởi động lại tất cả máy tính.</translation>
         </message>
         <message>
             <source>Power down</source>
@@ -4010,7 +4010,7 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>Click this button to power down all computers. This way you do not have to power down each computer by hand.</source>
-            <translation type="unfinished" />
+            <translation>Bấm để tắt tất cả máy tính từ xa.</translation>
         </message>
         <message>
             <source>Power down now</source>
@@ -4066,21 +4066,23 @@ Press and hold to load arrangement from a file or save current arrangement to a 
         </message>
         <message>
             <source>The computer was remotely requested to power down. Do you want to power down the computer now?</source>
-            <translation type="unfinished" />
+            <translation>Giáo viên đã gửi yêu cầu tắt máy. Bạn có muốn tắt máy ngay bây giờ không?</translation>
         </message>
         <message>
             <source>The computer will be powered down in %1 minutes, %2 seconds.
 
 Please save your work and close all programs.</source>
-            <translation type="unfinished" />
+            <translation>Máy tính sẽ tự động tắt sau %1 phút %2 giây.
+
+Vui lòng lưu bài làm và đóng tất cả chương trình.</translation>
         </message>
         <message>
             <source>Power on/down or reboot a computer</source>
-            <translation type="unfinished" />
+            <translation>Bật, tắt hoặc khởi động lại máy tính</translation>
         </message>
         <message>
             <source>Commands for controlling power status of computers</source>
-            <translation type="unfinished" />
+            <translation>Lệnh điều khiển nguồn máy tính</translation>
         </message>
         <message>
             <source>Power</source>
@@ -4164,7 +4166,7 @@ Please save your work and close all programs.</source>
         <name>RemoteAccessWidgetToolBar</name>
         <message>
             <source>View only</source>
-            <translation type="unfinished" />
+            <translation>Chỉ xem</translation>
         </message>
         <message>
             <source>Remote control</source>
@@ -4172,11 +4174,11 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Select screen</source>
-            <translation type="unfinished" />
+            <translation>Chọn màn hình</translation>
         </message>
         <message>
             <source>Send shortcut</source>
-            <translation type="unfinished" />
+            <translation>Gửi phím tắt</translation>
         </message>
         <message>
             <source>Screenshot</source>
@@ -4184,15 +4186,15 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Fullscreen</source>
-            <translation type="unfinished" />
+            <translation>Toàn màn hình</translation>
         </message>
         <message>
             <source>Window</source>
-            <translation type="unfinished" />
+            <translation>Cửa sổ</translation>
         </message>
         <message>
             <source>Exit</source>
-            <translation type="unfinished" />
+            <translation>Thoát</translation>
         </message>
         <message>
             <source>Ctrl+Alt+Del</source>
@@ -4228,15 +4230,15 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Connected.</source>
-            <translation type="unfinished" />
+            <translation>Đã kết nối.</translation>
         </message>
         <message>
             <source>Connecting...</source>
-            <translation type="unfinished" />
+            <translation>Đang kết nối...</translation>
         </message>
         <message>
             <source>All screens</source>
-            <translation type="unfinished" />
+            <translation>Tất cả màn hình</translation>
         </message>
     </context>
     <context>
@@ -4316,31 +4318,31 @@ Please save your work and close all programs.</source>
         <name>ScreenshotManagementPanel</name>
         <message>
             <source>All screenshots taken by you are listed here. You can take screenshots by clicking the "Screenshot" item in the context menu of a computer. The screenshots can be managed using the buttons below.</source>
-            <translation type="unfinished" />
+            <translation>Toàn bộ ảnh chụp màn hình học sinh sẽ hiển thị tại đây. Bạn có thể xem hoặc xóa ảnh bằng các nút bên dưới.</translation>
         </message>
         <message>
             <source>User:</source>
-            <translation type="unfinished" />
+            <translation>Người dùng:</translation>
         </message>
         <message>
             <source>Computer:</source>
-            <translation type="unfinished" />
+            <translation>Máy tính:</translation>
         </message>
         <message>
             <source>Date:</source>
-            <translation type="unfinished" />
+            <translation>Ngày:</translation>
         </message>
         <message>
             <source>Time:</source>
-            <translation type="unfinished" />
+            <translation>Giờ:</translation>
         </message>
         <message>
             <source>Show</source>
-            <translation type="unfinished" />
+            <translation>Xem ảnh</translation>
         </message>
         <message>
             <source>Delete</source>
-            <translation type="unfinished" />
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Screenshot</source>
@@ -4348,7 +4350,7 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Do you really want to delete all selected screenshots?</source>
-            <translation type="unfinished" />
+            <translation>Bạn có chắc muốn xóa tất cả ảnh chụp màn hình đang chọn không?</translation>
         </message>
     </context>
     <context>
@@ -4390,15 +4392,15 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Show notification when an unauthorized access is blocked</source>
-            <translation type="unfinished" />
+            <translation>Hiện thông báo khi chặn truy cập trái phép</translation>
         </message>
         <message>
             <source>Show notification on remote connection</source>
-            <translation type="unfinished" />
+            <translation>Hiện thông báo khi có kết nối từ xa</translation>
         </message>
         <message>
             <source>Maximum simultaneous server connections</source>
-            <translation type="unfinished" />
+            <translation>Số kết nối đồng thời tối đa</translation>
         </message>
         <message>
             <source>Limits simultaneous remote connections to protect the server against resource exhaustion.</source>
@@ -4414,7 +4416,7 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>State:</source>
-            <translation type="unfinished" />
+            <translation>Trạng thái:</translation>
         </message>
         <message>
             <source>Stopped</source>
@@ -4430,11 +4432,11 @@ Please save your work and close all programs.</source>
         </message>
         <message>
             <source>Session mode</source>
-            <translation type="unfinished" />
+            <translation>Chế độ phiên đăng nhập</translation>
         </message>
         <message>
             <source>Local session mode (single server instance for primary local session)</source>
-            <translation type="unfinished" />
+            <translation>Chế độ phiên cục bộ (1 tiến trình cho phiên chính)</translation>
         </message>
         <message>
             <source>Enabling this option will make the service launch a server process for every interactive session on a computer.
@@ -4443,67 +4445,67 @@ Typically this is required to support terminal servers.</source>
         </message>
         <message>
             <source>Active session mode (single server instance for active local or remote session)</source>
-            <translation type="unfinished" />
+            <translation>Chế độ phiên đang hoạt động (cục bộ hoặc RDP)</translation>
         </message>
         <message>
             <source>Multi session mode (distinct server instance for each local and remote desktop session)</source>
-            <translation type="unfinished" />
+            <translation>Chế độ đa phiên (mỗi phiên 1 tiến trình riêng)</translation>
         </message>
         <message>
             <source>Maximum session count</source>
-            <translation type="unfinished" />
+            <translation>Số phiên tối đa</translation>
         </message>
         <message>
             <source>Network port numbers</source>
-            <translation type="unfinished" />
+            <translation>Cổng mạng (Ports)</translation>
         </message>
         <message>
             <source>Veyon server</source>
-            <translation type="unfinished" />
+            <translation>Cổng Veyon Server</translation>
         </message>
         <message>
             <source>Internal VNC server</source>
-            <translation type="unfinished" />
+            <translation>Cổng VNC nội bộ</translation>
         </message>
         <message>
             <source>Feature manager</source>
-            <translation type="unfinished" />
+            <translation>Cổng quản lý tính năng</translation>
         </message>
         <message>
             <source>Demo server</source>
-            <translation type="unfinished" />
+            <translation>Cổng trình chiếu (Demo)</translation>
         </message>
         <message>
             <source>Miscellaneous settings</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt khác</translation>
         </message>
         <message>
             <source>Enable firewall exception</source>
-            <translation type="unfinished" />
+            <translation>Tự động mở ngoại lệ Windows Firewall</translation>
         </message>
         <message>
             <source>Allow connections from localhost only</source>
-            <translation type="unfinished" />
+            <translation>Chỉ cho phép kết nối từ localhost</translation>
         </message>
         <message>
             <source>Disable clipboard synchronization</source>
-            <translation type="unfinished" />
+            <translation>Tắt đồng bộ bộ nhớ tạm (Clipboard)</translation>
         </message>
         <message>
             <source>VNC server</source>
-            <translation type="unfinished" />
+            <translation>Máy chủ VNC</translation>
         </message>
         <message>
             <source>Plugin:</source>
-            <translation type="unfinished" />
+            <translation>Plugin:</translation>
         </message>
         <message>
             <source>Restart Veyon Service</source>
-            <translation type="unfinished" />
+            <translation>Khởi động lại dịch vụ Veyon</translation>
         </message>
         <message>
             <source>All settings were saved successfully. In order to take effect the Veyon service needs to be restarted. Restart it now?</source>
-            <translation type="unfinished" />
+            <translation>Đã lưu cấu hình thành công. Cần khởi động lại dịch vụ Veyon để áp dụng. Khởi động lại ngay?</translation>
         </message>
         <message>
             <source>Running</source>
@@ -4511,23 +4513,23 @@ Typically this is required to support terminal servers.</source>
         </message>
         <message>
             <source>Session metadata</source>
-            <translation type="unfinished" />
+            <translation>Siêu dữ liệu phiên</translation>
         </message>
         <message>
             <source>Content</source>
-            <translation type="unfinished" />
+            <translation>Nội dung</translation>
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Không</translation>
         </message>
         <message>
             <source>Value of an environment variable</source>
-            <translation type="unfinished" />
+            <translation>Giá trị biến môi trường</translation>
         </message>
         <message>
             <source>Value of a registry key</source>
-            <translation type="unfinished" />
+            <translation>Giá trị khóa Registry</translation>
         </message>
         <message>
             <source>Optionally enter a regular expression with a capture to extract a part of the computer name and use it as the display name for the computer.
@@ -4541,11 +4543,11 @@ Example: [^-]*-(PC[0-9]*)</source>
         </message>
         <message>
             <source>Environment variable name</source>
-            <translation type="unfinished" />
+            <translation>Tên biến môi trường</translation>
         </message>
         <message>
             <source>Registry key name</source>
-            <translation type="unfinished" />
+            <translation>Tên khóa Registry</translation>
         </message>
     </context>
     <context>
@@ -4851,35 +4853,35 @@ Example: [^-]*-(PC[0-9]*)</source>
         <name>UserSessionControlPlugin</name>
         <message>
             <source>Log in</source>
-            <translation type="unfinished" />
+            <translation>Đăng nhập</translation>
         </message>
         <message>
             <source>Click this button to log in a specific user on all computers.</source>
-            <translation type="unfinished" />
+            <translation>Đăng nhập từ xa một tài khoản lên các máy học sinh.</translation>
         </message>
         <message>
             <source>Log off</source>
-            <translation type="unfinished" />
+            <translation>Đăng xuất</translation>
         </message>
         <message>
             <source>Click this button to log off users from all computers.</source>
-            <translation type="unfinished" />
+            <translation>Đăng xuất tài khoản đang dùng trên các máy học sinh.</translation>
         </message>
         <message>
             <source>Confirm user logoff</source>
-            <translation type="unfinished" />
+            <translation>Xác nhận đăng xuất</translation>
         </message>
         <message>
             <source>Do you really want to log off &lt;b&gt;ALL&lt;/b&gt; users?</source>
-            <translation type="unfinished" />
+            <translation>Bạn có chắc muốn đăng xuất &lt;b&gt;TẤT CẢ&lt;/b&gt; người dùng không?</translation>
         </message>
         <message>
             <source>Do you really want to log off the selected users?</source>
-            <translation type="unfinished" />
+            <translation>Bạn có chắc muốn đăng xuất người dùng trên các máy đang chọn không?</translation>
         </message>
         <message>
             <source>User session control</source>
-            <translation type="unfinished" />
+            <translation>Quản lý phiên đăng nhập</translation>
         </message>
     </context>
     <context>
@@ -4983,7 +4985,7 @@ Example: [^-]*-(PC[0-9]*)</source>
         <name>WebApiConfigurationPage</name>
         <message>
             <source>Web API</source>
-            <translation type="unfinished" />
+            <translation>Web API &amp; Mobile</translation>
         </message>
         <message>
             <source>General</source>
@@ -4991,51 +4993,51 @@ Example: [^-]*-(PC[0-9]*)</source>
         </message>
         <message>
             <source>Network port</source>
-            <translation type="unfinished" />
+            <translation>Cổng mạng</translation>
         </message>
         <message>
             <source>Enable WebAPI server</source>
-            <translation type="unfinished" />
+            <translation>Bật WebAPI Server trong Service</translation>
         </message>
         <message>
             <source>Connection settings</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt kết nối</translation>
         </message>
         <message>
             <source>Lifetime</source>
-            <translation type="unfinished" />
+            <translation>Thời gian sống phiên</translation>
         </message>
         <message>
             <source> h</source>
-            <translation type="unfinished" />
+            <translation> giờ</translation>
         </message>
         <message>
             <source> s</source>
-            <translation type="unfinished" />
+            <translation> giây</translation>
         </message>
         <message>
             <source>Idle timeout</source>
-            <translation type="unfinished" />
+            <translation>Thời gian chờ không hoạt động</translation>
         </message>
         <message>
             <source>Authentication timeout</source>
-            <translation type="unfinished" />
+            <translation>Thời gian chờ xác thực</translation>
         </message>
         <message>
             <source>Maximum number of open connections</source>
-            <translation type="unfinished" />
+            <translation>Số kết nối mở tối đa</translation>
         </message>
         <message>
             <source>Connection encryption</source>
-            <translation type="unfinished" />
+            <translation>Mã hóa kết nối (HTTPS / SSL)</translation>
         </message>
         <message>
             <source>TLS certificate file</source>
-            <translation type="unfinished" />
+            <translation>Tệp chứng chỉ TLS (để trống = tự sinh)</translation>
         </message>
         <message>
             <source>TLS private key file</source>
-            <translation type="unfinished" />
+            <translation>Tệp khóa riêng TLS (để trống = tự sinh)</translation>
         </message>
         <message>
             <source>...</source>
@@ -5043,7 +5045,7 @@ Example: [^-]*-(PC[0-9]*)</source>
         </message>
         <message>
             <source>Use HTTPS with TLS 1.3 instead of HTTP</source>
-            <translation type="unfinished" />
+            <translation>Sử dụng HTTPS (SSL/TLS) thay cho HTTP</translation>
         </message>
     </context>
     <context>
@@ -5162,7 +5164,7 @@ Example: [^-]*-(PC[0-9]*)</source>
         <name>WindowsPlatformConfigurationPage</name>
         <message>
             <source>Windows</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt Windows</translation>
         </message>
         <message>
             <source>General</source>
@@ -5170,87 +5172,87 @@ Example: [^-]*-(PC[0-9]*)</source>
         </message>
         <message>
             <source>Enable SAS generation by software (Ctrl+Alt+Del)</source>
-            <translation type="unfinished" />
+            <translation>Cho phép gửi tổ hợp phím Ctrl+Alt+Del bằng phần mềm</translation>
         </message>
         <message>
             <source>User authentication</source>
-            <translation type="unfinished" />
+            <translation>Xác thực người dùng</translation>
         </message>
         <message>
             <source>Use alternative user authentication mechanism</source>
-            <translation type="unfinished" />
+            <translation>Dùng cơ chế xác thực thay thế</translation>
         </message>
         <message>
             <source>User login</source>
-            <translation type="unfinished" />
+            <translation>Đăng nhập người dùng</translation>
         </message>
         <message>
             <source>Input start delay</source>
-            <translation type="unfinished" />
+            <translation>Độ trễ bắt đầu nhập liệu</translation>
         </message>
         <message>
             <source>Simulated key presses interval</source>
-            <translation type="unfinished" />
+            <translation>Khoảng cách giữa các phím giả lập</translation>
         </message>
         <message>
             <source>Confirm legal notice (message displayed before user logs in)</source>
-            <translation type="unfinished" />
+            <translation>Tự xác nhận thông báo pháp lý trước khi đăng nhập</translation>
         </message>
         <message>
             <source>Screen lock</source>
-            <translation type="unfinished" />
+            <translation>Khóa màn hình</translation>
         </message>
         <message>
             <source>Hide taskbar</source>
-            <translation type="unfinished" />
+            <translation>Ẩn thanh tác vụ (Taskbar)</translation>
         </message>
         <message>
             <source>Hide start menu</source>
-            <translation type="unfinished" />
+            <translation>Ẩn nút Start</translation>
         </message>
         <message>
             <source>Hide desktop</source>
-            <translation type="unfinished" />
+            <translation>Ẩn màn hình nền (Desktop)</translation>
         </message>
         <message>
             <source>Use custom power scheme with disabled power and sleep buttons</source>
-            <translation type="unfinished" />
+            <translation>Vô hiệu hóa nút nguồn và nút Sleep khi đang khóa</translation>
         </message>
         <message>
             <source>Use input device interception driver</source>
-            <translation type="unfinished" />
+            <translation>Dùng trình điều khiển Interception để khóa phím/chuột</translation>
         </message>
         <message>
             <source>Disable touchpads and touchscreens</source>
-            <translation type="unfinished" />
+            <translation>Khóa bàn di chuột và màn hình cảm ứng</translation>
         </message>
         <message>
             <source>Disable keyboard devices</source>
-            <translation type="unfinished" />
+            <translation>Khóa bàn phím</translation>
         </message>
         <message>
             <source>Disable mouse devices</source>
-            <translation type="unfinished" />
+            <translation>Khóa chuột</translation>
         </message>
         <message>
             <source>Handling of interfering windows</source>
-            <translation type="unfinished" />
+            <translation>Xử lý cửa sổ che màn hình khóa</translation>
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Không</translation>
         </message>
         <message>
             <source>Fix window attributes</source>
-            <translation type="unfinished" />
+            <translation>Sửa thuộc tính cửa sổ</translation>
         </message>
         <message>
             <source>Terminate related process</source>
-            <translation type="unfinished" />
+            <translation>Đóng tiến trình liên quan</translation>
         </message>
         <message>
             <source>Close session</source>
-            <translation type="unfinished" />
+            <translation>Đóng phiên</translation>
         </message>
     </context>
     <context>
