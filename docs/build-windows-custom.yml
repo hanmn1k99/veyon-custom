@@ -1,0 +1,25 @@
+name: "Build Windows Custom Installer"
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-win64:
+    runs-on: ubuntu-latest
+    container: veyon/ci.windows
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - run: git config --global --add safe.directory $GITHUB_WORKSPACE
+      - name: Build Windows x64 Installer
+        run: .ci/windows/build.sh x86_64
+      - name: Upload Windows Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: veyon-custom-win64
+          path: veyon-*win64*
