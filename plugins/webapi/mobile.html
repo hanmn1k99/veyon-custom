@@ -49,7 +49,10 @@
 <body>
 <header>
   <h1>📱 Veyon Mobile Master</h1>
-  <button onclick="openAuthModal()">🔑 Đăng nhập</button>
+  <div style="display:flex;gap:6px">
+    <a href="/cert.crt" download="veyon-local-ca.crt" style="background:rgba(255,255,255,.18);color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none">🔒 SSL</a>
+    <button onclick="openAuthModal()">🔑 Đăng nhập</button>
+  </div>
 </header>
 
 <div class="wrap">

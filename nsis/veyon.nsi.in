@@ -1,11 +1,11 @@
-!define APP_NAME "Veyon"
-!define COMP_NAME "Veyon Solutions"
-!define WEB_SITE "https://veyon.io"
+!define APP_NAME "Veyon Custom"
+!define COMP_NAME "Veyon Custom"
+!define WEB_SITE "https://github.com/hanmn1k99/veyon-custom"
 !define VERSION "@VERSION_MAJOR@.@VERSION_MINOR@.@VERSION_PATCH@.@VERSION_BUILD@"
-!define COPYRIGHT "2004-2026 Veyon Solutions / Tobias Junghans"
-!define DESCRIPTION "Veyon Installer"
+!define COPYRIGHT "2004-2026 Veyon Solutions / Veyon Custom"
+!define DESCRIPTION "Veyon Custom Installer"
 !define LICENSE_TXT "COPYING"
-!define INSTALLER_NAME "veyon-${VERSION}-@VEYON_WINDOWS_ARCH@-setup.exe"
+!define INSTALLER_NAME "veyon-${VERSION}-custom-@VEYON_WINDOWS_ARCH@-setup.exe"
 !define MAIN_APP_EXE "veyon-master.exe"
 !define INSTALL_TYPE "SetShellVarContext all"
 !define REG_ROOT "HKLM"
@@ -82,6 +82,7 @@ RequestExecutionLevel admin
 !insertmacro MUI_UNPAGE_FINISH
 
 !insertmacro MUI_LANGUAGE "English" ;first language is the default language
+!insertmacro MUI_LANGUAGE "Vietnamese"
 !insertmacro MUI_LANGUAGE "Afrikaans"
 !insertmacro MUI_LANGUAGE "Albanian"
 !insertmacro MUI_LANGUAGE "Arabic"
@@ -169,6 +170,7 @@ File "veyon-worker.exe"
 File "*.dll"
 File "LICENSE.TXT"
 File "README.TXT"
+File /nonfatal "HDSD.md"
 # plugins
 SetOutPath "$INSTDIR\plugins"
 File "plugins/*.dll"
@@ -180,7 +182,7 @@ SetOutPath "$INSTDIR\crypto"
 File "crypto/*.dll"
 # Qt image format plugin
 SetOutPath "$INSTDIR\imageformats"
-File "imageformats/qjpeg.dll"
+File "imageformats/*.dll"
 # Qt platform plugin
 SetOutPath "$INSTDIR\platforms"
 File "platforms/qwindows.dll"
@@ -188,7 +190,7 @@ SetOutPath "$INSTDIR\styles"
 File "styles/*.dll"
 # Qt TLS backend
 SetOutPath "$INSTDIR\tls"
-File "tls/qopensslbackend.dll"
+File "tls/*.dll"
 # configuration
 ExecWait '"$INSTDIR\veyon-wcli.exe" service register'
 ExecWait '"$INSTDIR\veyon-wcli.exe" config set Network/FirewallExceptionEnabled 1'

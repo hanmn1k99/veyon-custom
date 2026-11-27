@@ -5,19 +5,24 @@
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QtHttpServer/qhttpserverfutureresponse.h>
 #endif
+#include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QNetworkInterface>
 #include <QSslCertificate>
 #include <QSslKey>
+#include <QStandardPaths>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
 #include <QSslServer>
 #endif
 
 #include <openssl/err.h>
 #include <openssl/pem.h>
+#include <openssl/rsa.h>
 #include <openssl/x509.h>
+#include <openssl/x509v3.h>
 
 #include <memory>
 
@@ -365,6 +370,21 @@ bool WebApiHttpServer::start()
 		return QHttpServerResponse{QHttpServerResponse::StatusCode::NotFound};
 	}));
 
+	success &= bool(m_server->route(QStringLiteral("/cert.crt"), QHttpServerRequest::Method::Get, [this] {
+		QString certPath = VeyonCore::filesystem().expandPath(m_configuration.tlsCertificateFile());
+		if (certPath.isEmpty() || !QFile::exists(certPath))
+		{
+			certPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+					   + QStringLiteral("/webapi-local-cert.pem");
+		}
+		QFile f(certPath);
+		if (f.open(QFile::ReadOnly))
+		{
+			return QHttpServerResponse{QByteArrayLiteral("application/x-x509-ca-cert"), f.readAll()};
+		}
+		return QHttpServerResponse{QHttpServerResponse::StatusCode::NotFound};
+	}));
+
 	if (m_debug)
 	{
 		success &= addRoute<Method::Get>(QStringLiteral("debug/sleep/<arg>"), &WebApiController::sleep);
@@ -416,9 +436,141 @@ static bool privateKeyMatchesCertificate(const QSslKey& privateKey, const QSslCe
 
 
 
+static bool generateLocalIpSelfSignedCert(const QString& certPath, const QString& keyPath)
+{
+	EVP_PKEY_CTX* pctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, nullptr);
+	if (!pctx)
+	{
+		return false;
+	}
+
+	EVP_PKEY* pkey = nullptr;
+	if (EVP_PKEY_keygen_init(pctx) <= 0 ||
+		EVP_PKEY_CTX_set_rsa_keygen_bits(pctx, 2048) <= 0 ||
+		EVP_PKEY_keygen(pctx, &pkey) <= 0)
+	{
+		EVP_PKEY_CTX_free(pctx);
+		return false;
+	}
+	EVP_PKEY_CTX_free(pctx);
+
+	X509* x509 = X509_new();
+	if (!x509)
+	{
+		EVP_PKEY_free(pkey);
+		return false;
+	}
+
+	X509_set_version(x509, 2); // X.509 v3
+	ASN1_INTEGER_set(X509_get_serialNumber(x509), static_cast<long>(QDateTime::currentSecsSinceEpoch()));
+	X509_gmtime_adj(X509_getm_notBefore(x509), -3600);
+	X509_gmtime_adj(X509_getm_notAfter(x509), 3650L * 24L * 3600L); // 10 years
+	X509_set_pubkey(x509, pkey);
+
+	auto* subjName = X509_NAME_new();
+	if (subjName)
+	{
+		X509_NAME_add_entry_by_txt(subjName, "O", MBSTRING_ASC, reinterpret_cast<const unsigned char*>("Veyon Custom"), -1, -1, 0);
+		X509_NAME_add_entry_by_txt(subjName, "CN", MBSTRING_ASC, reinterpret_cast<const unsigned char*>("Veyon Local Master"), -1, -1, 0);
+		X509_set_subject_name(x509, subjName);
+		X509_set_issuer_name(x509, subjName);
+		X509_NAME_free(subjName);
+	}
+
+	// Build SAN list containing localhost, 127.0.0.1, and all local IPv4 addresses
+	QStringList sanEntries{QStringLiteral("DNS:localhost"), QStringLiteral("IP:127.0.0.1")};
+	const auto allAddresses = QNetworkInterface::allAddresses();
+	for (const auto& addr : allAddresses)
+	{
+		if (addr.protocol() == QAbstractSocket::IPv4Protocol && !addr.isLoopback())
+		{
+			const QString entry = QStringLiteral("IP:") + addr.toString();
+			if (!sanEntries.contains(entry))
+			{
+				sanEntries.append(entry);
+			}
+		}
+	}
+
+	X509V3_CTX v3ctx;
+	X509V3_set_ctx_nodb(&v3ctx);
+	X509V3_set_ctx(&v3ctx, x509, x509, nullptr, nullptr, 0);
+
+	auto addExt = [&](int nid, const char* val) {
+		X509_EXTENSION* ext = X509V3_EXT_conf_nid(nullptr, &v3ctx, nid, val);
+		if (ext)
+		{
+			X509_add_ext(x509, ext, -1);
+			X509_EXTENSION_free(ext);
+		}
+	};
+
+	addExt(NID_basic_constraints, "critical,CA:TRUE");
+	addExt(NID_key_usage, "critical,digitalSignature,keyEncipherment,keyCertSign");
+	addExt(NID_ext_key_usage, "serverAuth");
+	const QByteArray sanUtf8 = sanEntries.join(QLatin1Char(',')).toUtf8();
+	addExt(NID_subject_alt_name, sanUtf8.constData());
+
+	const bool signedOk = X509_sign(x509, pkey, EVP_sha256()) > 0;
+	bool savedOk = false;
+
+	if (signedOk)
+	{
+		QDir().mkpath(QFileInfo(certPath).absolutePath());
+
+		BIO* certBio = BIO_new(BIO_s_mem());
+		BIO* keyBio = BIO_new(BIO_s_mem());
+		if (certBio && keyBio &&
+			PEM_write_bio_X509(certBio, x509) == 1 &&
+			PEM_write_bio_PrivateKey(keyBio, pkey, nullptr, nullptr, 0, nullptr, nullptr) == 1)
+		{
+			char* certBuf = nullptr;
+			long certLen = BIO_get_mem_data(certBio, &certBuf);
+			char* keyBuf = nullptr;
+			long keyLen = BIO_get_mem_data(keyBio, &keyBuf);
+
+			QFile cf(certPath);
+			QFile kf(keyPath);
+			if (cf.open(QFile::WriteOnly | QFile::Truncate) && kf.open(QFile::WriteOnly | QFile::Truncate))
+			{
+				cf.write(certBuf, certLen);
+				kf.write(keyBuf, keyLen);
+				savedOk = true;
+			}
+		}
+		if (certBio) BIO_free(certBio);
+		if (keyBio) BIO_free(keyBio);
+	}
+
+	X509_free(x509);
+	EVP_PKEY_free(pkey);
+	return savedOk;
+}
+
+
+
 bool WebApiHttpServer::setupTls()
 {
-	QFile certFile(VeyonCore::filesystem().expandPath(m_configuration.tlsCertificateFile()));
+	QString certPath = VeyonCore::filesystem().expandPath(m_configuration.tlsCertificateFile());
+	QString keyPath = VeyonCore::filesystem().expandPath(m_configuration.tlsPrivateKeyFile());
+
+	if (certPath.isEmpty() || keyPath.isEmpty() || !QFile::exists(certPath) || !QFile::exists(keyPath))
+	{
+		const QString appData = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+		certPath = appData + QStringLiteral("/webapi-local-cert.pem");
+		keyPath = appData + QStringLiteral("/webapi-local-key.pem");
+		if (!QFile::exists(certPath) || !QFile::exists(keyPath))
+		{
+			vInfo() << "Generating self-signed SSL certificate for local IP addresses at" << certPath;
+			if (!generateLocalIpSelfSignedCert(certPath, keyPath))
+			{
+				vCritical() << "Failed to auto-generate local IP SSL certificate";
+				return false;
+			}
+		}
+	}
+
+	QFile certFile(certPath);
 
 	if (certFile.exists() == false)
 	{
@@ -440,7 +592,7 @@ bool WebApiHttpServer::setupTls()
 		return false;
 	}
 
-	QFile privateKeyFile(VeyonCore::filesystem().expandPath(m_configuration.tlsPrivateKeyFile()));
+	QFile privateKeyFile(keyPath);
 
 	if (privateKeyFile.exists() == false)
 	{

@@ -7,7 +7,7 @@ BLD="$ROOT/build"
 DIST="$ROOT/dist"
 
 rm -rf "$DIST"
-mkdir -p "$DIST/plugins" "$DIST/crypto" "$DIST/translations"
+mkdir -p "$DIST/plugins" "$DIST/crypto" "$DIST/translations" "$DIST/interception" "$DIST/nsis"
 
 cp "$BLD/core/veyon-core.dll" "$DIST/"
 cp "$BLD/master/veyon-master.exe" "$DIST/"
@@ -39,15 +39,28 @@ if [ -d "/ucrt64/share/qt6/plugins/crypto" ]; then
     cp /ucrt64/share/qt6/plugins/crypto/*.dll "$DIST/crypto/"
 fi
 
+# Files required for official Veyon NSIS installer
+cp "$SRC/COPYING" "$DIST/COPYING"
+cp "$SRC/COPYING" "$DIST/LICENSE.TXT"
+cp "$SRC/README.md" "$DIST/README.TXT"
+cp "$SRC/3rdparty/interception/"* "$DIST/interception/"
+cp "$SRC/nsis/"*.bmp "$SRC/nsis/"*.ico "$DIST/nsis/"
+cp "$BLD/nsis/veyon.nsi" "$DIST/veyon.nsi"
+
 if [ -f "$ROOT/HDSD.md" ]; then
     cp "$ROOT/HDSD.md" "$DIST/HDSD.md"
 fi
 
-if [ -f "$ROOT/Start-Mobile-Server.bat" ]; then
-    cp "$ROOT/Start-Mobile-Server.bat" "$DIST/Start-Mobile-Server.bat"
-fi
+# Convert forward slashes in File directives to backslashes for Windows makensis.exe
+sed -i 's|nsis/|nsis\\|g; s|plugins/|plugins\\|g; s|translations/|translations\\|g; s|crypto/|crypto\\|g; s|imageformats/|imageformats\\|g; s|platforms/|platforms\\|g; s|styles/|styles\\|g; s|tls/|tls\\|g; s|interception/|interception\\|g' "$DIST/veyon.nsi"
 
-echo "=== Packaged successfully into $DIST ==="
-ls -lh "$DIST/veyon-master.exe" "$DIST/veyon-configurator.exe" "$DIST/translations/veyon_vi.qm" \
-    "$DIST/plugins/powercontrol.dll" "$DIST/plugins/desktopservices.dll" \
-    "$DIST/plugins/internetcontrol.dll" "$DIST/plugins/softwaremanagement.dll"
+# Build official-style NSIS Windows Setup installer (.exe)
+echo "=== Building NSIS Setup Installer (.exe) ==="
+(cd "$DIST" && makensis veyon.nsi)
+mv "$DIST/"veyon-*-custom-*-setup.exe "$ROOT/"
+
+# Clean NSIS temporary assets from portable dist/
+rm -rf "$DIST/nsis" "$DIST/veyon.nsi" "$DIST/COPYING"
+
+echo "=== Packaged successfully ==="
+ls -lh "$ROOT/"veyon-*-custom-*-setup.exe "$DIST/veyon-master.exe" "$DIST/plugins/webapi.dll"

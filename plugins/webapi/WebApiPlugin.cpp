@@ -16,8 +16,9 @@ WebApiPlugin::WebApiPlugin(QObject* parent) :
 		{QStringLiteral("runserver"), tr("Run WebAPI server")}
 	})
 {
-	if (VeyonCore::component() == VeyonCore::Component::Service &&
-		m_configuration.httpServerEnabled())
+	if ((VeyonCore::component() == VeyonCore::Component::Service &&
+		 m_configuration.httpServerEnabled()) ||
+		VeyonCore::component() == VeyonCore::Component::Master)
 	{
 		connect(VeyonCore::instance(), &VeyonCore::initialized,
 				this, &WebApiPlugin::startHttpServerThread);

@@ -119,15 +119,24 @@ Cài đặt phần mềm âm thầm (silent) dưới quyền `SYSTEM`, **không 
 
 ---
 
-### 3.6. Điều Khiển Từ Điện Thoại Android / iPhone (Veyon Mobile Master — PWA)
-Không cần cài đặt máy chủ riêng — bạn có thể chạy ngay trên **laptop giáo viên**:
-1. Trên laptop giáo viên, mở tệp **`Start-Mobile-Server.bat`** trong thư mục `dist/`.
-2. Màn hình dòng lệnh sẽ tự động hiện địa chỉ truy cập, ví dụ: `http://192.168.1.50:11080/`.
-3. Trên điện thoại **Android** (kết nối cùng mạng Wi-Fi/LAN với phòng máy), mở trình duyệt **Chrome** và nhập địa chỉ trên.
-4. *(Tùy chọn)* Bấm dấu 3 chấm góc trên Chrome -> **Thêm vào màn hình chính (Add to Home Screen)** để dùng toàn màn hình như ứng dụng Android thực thụ.
-5. Bấm nút **🔑 Đăng nhập** ở góc trên để nhập tên khóa (Key file) hoặc tài khoản Windows -> Chọn phòng máy -> Chạm chọn các máy học sinh và bấm **Kết nối & Xem màn hình**, **Khóa màn hình**, **Chặn Internet**, **Chặn web cụ thể**, **Mở App/Web**, **Gửi tin nhắn**, **Khởi động lại / Tắt máy**.
+### 3.6. Điều Khiển Từ Điện Thoại Android / iPhone (Tích Hợp Sẵn Trong Veyon Master + Hỗ Trợ SSL Cho IP Local)
+Không cần cài máy chủ riêng và **không cần chạy thêm file `.bat` nào** — Mobile Server đã được **tích hợp sẵn và tự động chạy mỗi khi bạn mở Veyon Master** trên laptop giáo viên!
 
-*(Lưu ý: Nếu điện thoại không truy cập được vào cổng `11080`, hãy bấm "Allow access" khi Windows Firewall hỏi trên laptop, hoặc mở cổng TCP `11080` Inbound trên Windows Firewall của laptop.)*
+1. Trên laptop giáo viên, chỉ cần mở **`Veyon Master`** như bình thường. Mobile Server tự động mở tại cổng `11080`.
+2. Trên điện thoại **Android** (cùng mạng Wi-Fi/LAN với laptop), mở trình duyệt **Chrome** và nhập:
+   * `http://<IP-laptop>:11080/` (hoặc `https://<IP-laptop>:11080/` nếu đã bật HTTPS trong Veyon Configurator -> WebAPI).
+3. Bấm dấu 3 chấm góc trên Chrome -> **Thêm vào màn hình chính (Add to Home Screen)** để dùng toàn màn hình như ứng dụng Android.
+4. Bấm **🔑 Đăng nhập** để nhập tên khóa (Key file) hoặc tài khoản Windows -> Chọn phòng máy -> Điều khiển toàn bộ lớp học.
+
+#### Hướng dẫn bật & cài đặt SSL (HTTPS) cho IP Local trên Android
+* **Bước 1 (Trên laptop giáo viên):** Mở **Veyon Configurator** -> mục **WebAPI** -> tích chọn **Enable HTTPS** -> bấm **Áp dụng**.
+  * Nếu bạn không chỉ định file chứng chỉ riêng, **Veyon Custom sẽ tự động sinh chứng chỉ SSL tự ký chuẩn X.509 v3 có đầy đủ SAN cho toàn bộ địa chỉ IP LAN của laptop (`192.168.x.x`, `10.x.x.x`, `127.0.0.1`)**, hạn dùng 10 năm!
+* **Bước 2 (Trên điện thoại Android — để Chrome hiển thị khóa xanh & cài PWA đầy đủ):**
+  1. Mở `https://<IP-laptop>:11080/` (lần đầu chọn *Nâng cao -> Tiếp tục truy cập*), sau đó bấm nút **🔒 SSL** ở góc trên bên phải để tải tệp `veyon-local-ca.crt`.
+  2. Trên Android vào **Cài đặt -> Bảo mật -> Mã hóa & thông tin đăng nhập -> Cài đặt chứng chỉ -> Chứng chỉ CA** -> chọn tệp `veyon-local-ca.crt` vừa tải.
+  3. Mở lại `https://<IP-laptop>:11080/` trên Chrome -> Kết nối HTTPS an toàn tuyệt đối cho IP nội bộ!
+
+*(Lưu ý: Nếu điện thoại không truy cập được cổng `11080`, hãy bấm "Allow access" khi Windows Firewall hỏi trên laptop, hoặc mở cổng TCP `11080` Inbound trên Windows Firewall.)*
 
 ---
 
