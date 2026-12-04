@@ -19,7 +19,8 @@ cp "$BLD/worker/veyon-worker.exe" "$DIST/"
 
 find "$BLD/plugins" -name '*.dll' -exec cp {} "$DIST/plugins/" \;
 
-# Compile Vietnamese translation (.ts -> .qm) for Master, Configurator and all custom plugins
+# Compile English (veyon.qm) and Vietnamese (veyon_vi.qm) translations
+lrelease "$SRC/translations/veyon.ts" -qm "$DIST/translations/veyon.qm"
 lrelease "$SRC/translations/veyon_vi.ts" -qm "$DIST/translations/veyon_vi.qm"
 
 windeployqt6 --no-translations --no-opengl-sw --dir "$DIST" \
