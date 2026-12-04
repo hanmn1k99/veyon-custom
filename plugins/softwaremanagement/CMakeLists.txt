@@ -12,6 +12,7 @@ build_veyon_plugin(softwaremanagement
 	SoftwareManagementPlugin.h
 	WindowsSoftwareManager.cpp
 	WindowsSoftwareManager.h
+	softwaremanagement.qrc
 	)
 
 if(VEYON_BUILD_WINDOWS)

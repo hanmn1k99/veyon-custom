@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/softwaremanagement">
+        <file>software-package.png</file>
+    </qresource>
+</RCC>

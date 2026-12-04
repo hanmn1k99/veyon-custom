@@ -440,6 +440,9 @@ void MainWindow::showAboutDialog()
 
 void MainWindow::addFeaturesToToolBar()
 {
+	FeatureList orderedFeatures;
+	FeatureList trailingFeatures;
+
 	for (const auto& feature : m_master.features())
 	{
 		if (feature.testFlag(Feature::Flag::Meta))
@@ -447,6 +450,20 @@ void MainWindow::addFeaturesToToolBar()
 			continue;
 		}
 
+		if (feature.name() == QLatin1String("WebApiMobileControl"))
+		{
+			trailingFeatures.append(feature);
+		}
+		else
+		{
+			orderedFeatures.append(feature);
+		}
+	}
+
+	orderedFeatures.append(trailingFeatures);
+
+	for (const auto& feature : std::as_const(orderedFeatures))
+	{
 		auto btn = new ToolButton(QIcon(feature.iconUrl()),
 								  feature.displayName(),
 								  feature.displayNameActive(),
