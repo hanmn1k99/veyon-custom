@@ -11,9 +11,10 @@
 #include "PlatformInputDeviceFunctions.h"
 
 
-LockWidget::LockWidget(Mode mode, const QPixmap& background, QWidget* parent) :
+LockWidget::LockWidget(Mode mode, const QPixmap& background, const QPixmap& customWallpaper, QWidget* parent) :
 	QWidget(parent, Qt::X11BypassWindowManagerHint),
 	m_background(background),
+	m_customWallpaper(customWallpaper),
 	m_mode(mode)
 {
 	auto leftMostScreen = QGuiApplication::primaryScreen();
@@ -87,7 +88,19 @@ void LockWidget::paintEvent(QPaintEvent* event)
 		break;
 
 	case BackgroundPixmap:
-		p.fillRect(rect(), QColor(64, 64, 64));
+		if (m_customWallpaper.isNull() == false)
+		{
+			const auto scaled = m_customWallpaper.scaled(size(),
+														 Qt::KeepAspectRatioByExpanding,
+														 Qt::SmoothTransformation);
+			p.drawPixmap((width() - scaled.width()) / 2,
+						 (height() - scaled.height()) / 2,
+						 scaled);
+		}
+		else
+		{
+			p.fillRect(rect(), QColor(64, 64, 64));
+		}
 		p.drawPixmap((width() - m_background.width()) / 2,
 					 (height() - m_background.height()) / 2,
 					 m_background);

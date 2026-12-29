@@ -19,7 +19,10 @@ public:
 		NoBackground
 	};
 
-	explicit LockWidget(Mode mode, const QPixmap& background = QPixmap(), QWidget* parent = nullptr);
+	explicit LockWidget(Mode mode,
+						const QPixmap& background = QPixmap(),
+						const QPixmap& customWallpaper = QPixmap(),
+						QWidget* parent = nullptr);
 	~LockWidget() override;
 
 
@@ -27,5 +30,6 @@ private:
 	void paintEvent(QPaintEvent*) override;
 
 	QPixmap m_background;
+	QPixmap m_customWallpaper;
 	Mode m_mode;
 };
