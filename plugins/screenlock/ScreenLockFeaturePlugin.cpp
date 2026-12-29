@@ -3,6 +3,7 @@
 
 #include <QBuffer>
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDialog>
 #include <QDir>
 #include <QFile>
@@ -17,6 +18,10 @@
 #include <QStandardPaths>
 #include <QVBoxLayout>
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
 #include "ComputerControlInterface.h"
 #include "FeatureWorkerManager.h"
 #include "LockWidget.h"
@@ -26,6 +31,12 @@
 #include "ScreenLockFeaturePlugin.h"
 #include "VeyonMasterInterface.h"
 #include "VeyonServerInterface.h"
+
+
+namespace
+{
+constexpr int RelockHotkeyId = 0x5659; // 'VY'
+}
 
 
 ScreenLockFeaturePlugin::ScreenLockFeaturePlugin(QObject* parent) :
@@ -64,6 +75,10 @@ ScreenLockFeaturePlugin::ScreenLockFeaturePlugin(QObject* parent) :
 								 "In this mode all input devices are locked while the desktop is still visible."),
 							  QStringLiteral(":/screenlock/system-lock-screen.png")),
 	m_features({m_screenLockFeature, m_lockNowSubFeature, m_configureBackgroundFeature, m_lockInputDevicesFeature}),
+	m_commands({
+		{QStringLiteral("help"), tr("Show help about command")},
+		{QStringLiteral("setbypasspassword"), tr("Set emergency bypass password for Ctrl+Shift+/")}
+	}),
 	m_lockWidget(nullptr)
 {
 	if (VeyonCore::component() == VeyonCore::Component::Service)
@@ -74,14 +89,17 @@ ScreenLockFeaturePlugin::ScreenLockFeaturePlugin(QObject* parent) :
 		});
 	}
 
-	// Default auto-lock on startup/login for student client machines only (never on Master)
-	if (VeyonCore::component() == VeyonCore::Component::Server && isStudentClientMachine())
+	if (VeyonCore::component() == VeyonCore::Component::Server)
 	{
-		m_autoLockTimer.setInterval(3000);
-		connect(&m_autoLockTimer, &QTimer::timeout, this, &ScreenLockFeaturePlugin::checkAutoLockOnStartup);
 		connect(VeyonCore::instance(), &VeyonCore::initialized,
 				this, [this]() {
-			m_autoLockTimer.start();
+			registerRelockHotkey();
+			if (isStudentClientMachine())
+			{
+				m_autoLockTimer.setInterval(3000);
+				connect(&m_autoLockTimer, &QTimer::timeout, this, &ScreenLockFeaturePlugin::checkAutoLockOnStartup);
+				m_autoLockTimer.start();
+			}
 		});
 	}
 }
@@ -90,6 +108,7 @@ ScreenLockFeaturePlugin::ScreenLockFeaturePlugin(QObject* parent) :
 
 ScreenLockFeaturePlugin::~ScreenLockFeaturePlugin()
 {
+	unregisterRelockHotkey();
 	delete m_lockWidget;
 }
 
@@ -104,7 +123,6 @@ bool ScreenLockFeaturePlugin::isStudentClientMachine()
 		return false;
 	}
 
-	// Optional admin override file to disable auto-lock on a specific student computer
 #ifdef Q_OS_WIN
 	const QString overridePath = qEnvironmentVariable("ProgramData", QStringLiteral("C:\\ProgramData"))
 								 + QStringLiteral("\\Veyon\\disable-autolock");
@@ -139,6 +157,22 @@ QString ScreenLockFeaturePlugin::clientBackgroundFilePath()
 	const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 	QDir().mkpath(dir);
 	return dir + QStringLiteral("/lock-background.jpg");
+#endif
+}
+
+
+
+QString ScreenLockFeaturePlugin::bypassHashFilePath()
+{
+#ifdef Q_OS_WIN
+	const QString dir = qEnvironmentVariable("ProgramData", QStringLiteral("C:\\ProgramData"))
+						+ QStringLiteral("\\Veyon");
+	QDir().mkpath(dir);
+	return dir + QStringLiteral("\\lock-bypass.hash");
+#else
+	const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+	QDir().mkpath(dir);
+	return dir + QStringLiteral("/lock-bypass.hash");
 #endif
 }
 
@@ -179,6 +213,115 @@ void ScreenLockFeaturePlugin::clearClientBackground()
 
 
 
+void ScreenLockFeaturePlugin::registerRelockHotkey()
+{
+#ifdef Q_OS_WIN
+	if (m_hotkeyRegistered)
+	{
+		return;
+	}
+
+	if (auto* app = QCoreApplication::instance())
+	{
+		app->installNativeEventFilter(this);
+		if (RegisterHotKey(nullptr, RelockHotkeyId, MOD_CONTROL | MOD_SHIFT | MOD_NOREPEAT, VK_OEM_2))
+		{
+			m_hotkeyRegistered = true;
+			vInfo() << "ScreenLock: registered global Ctrl+Shift+/ re-lock hotkey";
+		}
+	}
+#endif
+}
+
+
+
+void ScreenLockFeaturePlugin::unregisterRelockHotkey()
+{
+#ifdef Q_OS_WIN
+	if (m_hotkeyRegistered)
+	{
+		UnregisterHotKey(nullptr, RelockHotkeyId);
+		if (auto* app = QCoreApplication::instance())
+		{
+			app->removeNativeEventFilter(this);
+		}
+		m_hotkeyRegistered = false;
+	}
+#endif
+}
+
+
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+bool ScreenLockFeaturePlugin::nativeEventFilter(const QByteArray& eventType, void* message, qintptr* result)
+#else
+bool ScreenLockFeaturePlugin::nativeEventFilter(const QByteArray& eventType, void* message, long* result)
+#endif
+{
+	Q_UNUSED(eventType)
+	Q_UNUSED(result)
+
+#ifdef Q_OS_WIN
+	const auto* msg = static_cast<MSG*>(message);
+	if (msg && msg->message == WM_HOTKEY && msg->wParam == RelockHotkeyId)
+	{
+		auto* server = VeyonCore::instance()->findChild<VeyonServerInterface*>();
+		if (server && !server->featureWorkerManager().isWorkerRunning(m_screenLockFeature.uid()))
+		{
+			vInfo() << "ScreenLock: Ctrl+Shift+/ pressed while unlocked -> locking screen";
+			m_unlockedByMaster = false;
+			server->featureWorkerManager().sendMessageToManagedSystemWorker(
+				FeatureMessage{m_screenLockFeature.uid(), FeatureCommand::StartLock});
+		}
+		return true;
+	}
+#else
+	Q_UNUSED(message)
+#endif
+
+	return false;
+}
+
+
+
+CommandLinePluginInterface::RunResult ScreenLockFeaturePlugin::handle_help(const QStringList& arguments)
+{
+	Q_UNUSED(arguments)
+	CommandLineIO::printUsage(QStringLiteral("screenlock"), QStringLiteral("setbypasspassword"),
+							  {{QStringLiteral("PASSWORD"), tr("Emergency bypass password")}});
+	return NoResult;
+}
+
+
+
+CommandLinePluginInterface::RunResult ScreenLockFeaturePlugin::handle_setbypasspassword(const QStringList& arguments)
+{
+	const QString password = arguments.value(0);
+	if (password.isEmpty())
+	{
+		QFile::remove(bypassHashFilePath());
+		CommandLineIO::info(tr("Emergency bypass password cleared."));
+		return Successful;
+	}
+
+	const QByteArray salted = QByteArrayLiteral("veyon-custom-bypass:") + password.toUtf8();
+	const QByteArray hexHash = QCryptographicHash::hash(salted, QCryptographicHash::Sha256).toHex();
+
+	QFile f(bypassHashFilePath());
+	if (!f.open(QFile::WriteOnly | QFile::Truncate))
+	{
+		CommandLineIO::error(tr("Failed to write bypass password hash file."));
+		return Failed;
+	}
+	f.write(hexHash);
+	f.close();
+
+	CommandLineIO::info(tr("Emergency bypass password saved successfully."));
+	return Successful;
+}
+
+
+
 void ScreenLockFeaturePlugin::checkAutoLockOnStartup()
 {
 	auto* server = VeyonCore::instance()->findChild<VeyonServerInterface*>();
@@ -190,7 +333,6 @@ void ScreenLockFeaturePlugin::checkAutoLockOnStartup()
 	const bool hasUser = VeyonCore::platform().sessionFunctions().currentSessionHasUser();
 	if (!hasUser)
 	{
-		// User logged out — reset so next login will be auto-locked
 		m_autoLockTriggered = false;
 		m_unlockedByMaster = false;
 		return;
@@ -224,7 +366,6 @@ bool ScreenLockFeaturePlugin::controlFeature(Feature::Uid featureUid, Operation 
 
 	if (operation == Operation::Start)
 	{
-		// never lock the master computer itself
 		auto lockControlInterfaces = computerControlInterfaces;
 		lockControlInterfaces.removeLocalHostInterfaces();
 
@@ -466,7 +607,6 @@ bool ScreenLockFeaturePlugin::handleFeatureMessage(VeyonServerInterface& server,
 			return true;
 		}
 
-		// forward message to worker
 		server.featureWorkerManager().sendMessageToManagedSystemWorker(message);
 
 		return true;
@@ -509,6 +649,13 @@ bool ScreenLockFeaturePlugin::handleFeatureMessage(VeyonWorkerInterface& worker,
 				m_lockWidget = new LockWidget(mode,
 											  QPixmap(QStringLiteral(":/screenlock/locked-screen-background.png")),
 											  customWallpaper);
+
+				connect(m_lockWidget, &LockWidget::bypassAccepted, this, [this]() {
+					delete m_lockWidget;
+					m_lockWidget = nullptr;
+					VeyonCore::platform().coreFunctions().restoreScreenSaverSettings();
+					QCoreApplication::quit();
+				});
 			}
 			return true;
 

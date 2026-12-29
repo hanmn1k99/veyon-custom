@@ -152,6 +152,19 @@ static LRESULT CALLBACK swallowPhysicalKeyboardInput(int code, WPARAM wParam, LP
 		const auto isKeyRelease = wParam == WM_KEYUP || wParam == WM_SYSKEYUP;
 		if (isKeyRelease == false && (event->flags & (LLKHF_INJECTED | LLKHF_LOWER_IL_INJECTED)) == 0)
 		{
+			// Allow Ctrl+Shift+/ (emergency bypass hotkey) and Ctrl/Shift modifiers so LockWidget receives it
+			const DWORD vk = event->vkCode;
+			if (vk == VK_LCONTROL || vk == VK_RCONTROL || vk == VK_CONTROL ||
+				vk == VK_LSHIFT || vk == VK_RSHIFT || vk == VK_SHIFT)
+			{
+				return CallNextHookEx(nullptr, code, wParam, lParam);
+			}
+			if ((vk == VK_OEM_2 || vk == VK_DIVIDE) &&
+				(GetAsyncKeyState(VK_CONTROL) & 0x8000) &&
+				(GetAsyncKeyState(VK_SHIFT) & 0x8000))
+			{
+				return CallNextHookEx(nullptr, code, wParam, lParam);
+			}
 			return 1;
 		}
 	}

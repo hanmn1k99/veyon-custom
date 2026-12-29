@@ -5888,4 +5888,19 @@ Example: [^-]*-(PC[0-9]*)</source>
             <translation>Đang gỡ cài đặt...</translation>
         </message>
     </context>
+    <context>
+        <name>LockWidget</name>
+        <message>
+            <source>Emergency Unlock</source>
+            <translation>Mở khóa khẩn cấp</translation>
+        </message>
+        <message>
+            <source>Enter bypass password to unlock this computer:</source>
+            <translation>Nhập mật khẩu mở khóa khẩn cấp (Bypass) để mở máy:</translation>
+        </message>
+        <message>
+            <source>Incorrect bypass password.</source>
+            <translation>Mật khẩu mở khóa không đúng.</translation>
+        </message>
+    </context>
 </TS>

@@ -25,11 +25,18 @@ public:
 						QWidget* parent = nullptr);
 	~LockWidget() override;
 
+Q_SIGNALS:
+	void bypassAccepted();
 
 private:
 	void paintEvent(QPaintEvent*) override;
+	void keyPressEvent(QKeyEvent* event) override;
+
+	static bool verifyBypassPassword(const QString& password);
+	void promptBypassPassword();
 
 	QPixmap m_background;
 	QPixmap m_customWallpaper;
 	Mode m_mode;
+	bool m_promptOpen{false};
 };

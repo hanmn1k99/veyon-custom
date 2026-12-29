@@ -40,6 +40,11 @@ RequestExecutionLevel admin
 !include "LogicLib.nsh"
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
+!include "nsDialogs.nsh"
+
+Var BypassDialog
+Var BypassPassInput
+Var BypassPassword
 
 !define MUI_ABORTWARNING
 !define MUI_UNABORTWARNING
@@ -64,6 +69,8 @@ RequestExecutionLevel admin
 !insertmacro MUI_PAGE_DIRECTORY
 
 !insertmacro MUI_PAGE_COMPONENTS
+
+Page custom BypassPasswordPage BypassPasswordPageLeave
 
 !insertmacro MUI_PAGE_INSTFILES
 
@@ -149,6 +156,9 @@ ${If} $R1 != ""
 	   MessageBox MB_OK|MB_ICONSTOP "Could not apply specified configuration file!"
   ${EndIf}
 ${EndIf}
+${If} $BypassPassword != ""
+  ExecWait '"$INSTDIR\veyon-wcli.exe" screenlock setbypasspassword "$BypassPassword"'
+${EndIf}
 ExecWait '"$INSTDIR\veyon-wcli.exe" service start'
 SectionEnd
 
@@ -179,8 +189,33 @@ FunctionEnd
 
 ######################################################################
 
+Function BypassPasswordPage
+  !insertmacro MUI_HEADER_TEXT "$(BYPASS_PAGE_TITLE)" "$(BYPASS_PAGE_SUBTITLE)"
+  nsDialogs::Create 1018
+  Pop $BypassDialog
+  ${If} $BypassDialog == error
+    Abort
+  ${EndIf}
+
+  ${NSD_CreateLabel} 0 0 100% 28u "$(BYPASS_PAGE_DESC)"
+  Pop $0
+
+  ${NSD_CreateLabel} 0 36u 100% 12u "$(BYPASS_PAGE_LABEL)"
+  Pop $0
+
+  ${NSD_CreatePassword} 0 50u 100% 14u "$BypassPassword"
+  Pop $BypassPassInput
+
+  nsDialogs::Show
+FunctionEnd
+
+Function BypassPasswordPageLeave
+  ${NSD_GetText} $BypassPassInput $BypassPassword
+FunctionEnd
+
 Function .onInit
 ${GetParameters} $R0
+${GetOptions} $R0 "/BypassPassword=" $BypassPassword
 ${GetOptions} $R0 "/NoMaster" $R1
 ${IfNot} ${Errors}
   !insertmacro UnselectSection ${SEC_MASTER}
@@ -282,6 +317,14 @@ LangString DESC_SEC_MASTER ${LANG_VIETNAMESE} "Ứng dụng Veyon Master dùng t
 LangString DESC_SEC_MASTER ${LANG_ENGLISH} "Master application for monitoring and controlling Veyon client computers"
 LangString DESC_SEC_INTERCEPTION ${LANG_VIETNAMESE} "Trình điều khiển chặn phím tắt hệ thống (Ctrl+Alt+Del) khi khóa màn hình học sinh"
 LangString DESC_SEC_INTERCEPTION ${LANG_ENGLISH} "Special input device driver required for intercepting keyboard shortcuts such as Ctrl+Alt+Del in screen lock mode"
+LangString BYPASS_PAGE_TITLE ${LANG_VIETNAMESE} "Mật khẩu mở khóa khẩn cấp (Ctrl+Shift+/)"
+LangString BYPASS_PAGE_TITLE ${LANG_ENGLISH} "Emergency Unlock Password (Ctrl+Shift+/)"
+LangString BYPASS_PAGE_SUBTITLE ${LANG_VIETNAMESE} "Đặt mật khẩu để mở khóa màn hình khi cần bằng tổ hợp phím Ctrl+Shift+/"
+LangString BYPASS_PAGE_SUBTITLE ${LANG_ENGLISH} "Set a password to bypass the lock screen with Ctrl+Shift+/"
+LangString BYPASS_PAGE_DESC ${LANG_VIETNAMESE} "Nhập mật khẩu mở khóa khẩn cấp (dùng cho tổ hợp phím Ctrl+Shift+/ trên cả máy học sinh và máy giáo viên). Bấm Ctrl+Shift+/ lần nữa để khóa lại. Để trống nếu không thay đổi."
+LangString BYPASS_PAGE_DESC ${LANG_ENGLISH} "Enter an emergency bypass password for Ctrl+Shift+/ (works on both Student and Master computers). Press Ctrl+Shift+/ again to re-lock. Leave empty to keep existing setting."
+LangString BYPASS_PAGE_LABEL ${LANG_VIETNAMESE} "Mật khẩu mở khóa (Bypass password):"
+LangString BYPASS_PAGE_LABEL ${LANG_ENGLISH} "Bypass password:"
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
 !insertmacro MUI_DESCRIPTION_TEXT ${SEC_SERVICE} $(DESC_SEC_SERVICE)

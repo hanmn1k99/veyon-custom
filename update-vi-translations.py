@@ -882,6 +882,11 @@ CUSTOM_TRANSLATIONS = {
     "VeyonServiceControl": {
         "Veyon Service": "Dịch vụ Veyon",
     },
+    "LockWidget": {
+        "Emergency Unlock": "Mở khóa khẩn cấp",
+        "Enter bypass password to unlock this computer:": "Nhập mật khẩu mở khóa khẩn cấp (Bypass) để mở máy:",
+        "Incorrect bypass password.": "Mật khẩu mở khóa không đúng.",
+    },
 }
 
 

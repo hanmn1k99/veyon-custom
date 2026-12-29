@@ -2,8 +2,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <QApplication>
+#include <QCryptographicHash>
+#include <QFile>
+#include <QInputDialog>
+#include <QKeyEvent>
+#include <QLineEdit>
+#include <QMessageBox>
 #include <QPainter>
 #include <QScreen>
+#include <QStandardPaths>
 #include <QWindow>
 
 #include "LockWidget.h"
@@ -109,4 +116,101 @@ void LockWidget::paintEvent(QPaintEvent* event)
 	default:
 		break;
 	}
+}
+
+
+
+void LockWidget::keyPressEvent(QKeyEvent* event)
+{
+	const auto mods = event->modifiers();
+	const bool ctrlShift = mods.testFlag(Qt::ControlModifier) && mods.testFlag(Qt::ShiftModifier);
+	if (ctrlShift && (event->key() == Qt::Key_Slash || event->key() == Qt::Key_Question))
+	{
+		event->accept();
+		promptBypassPassword();
+		return;
+	}
+
+	QWidget::keyPressEvent(event);
+}
+
+
+
+bool LockWidget::verifyBypassPassword(const QString& password)
+{
+#ifdef Q_OS_WIN
+	const QString hashPath = qEnvironmentVariable("ProgramData", QStringLiteral("C:\\ProgramData"))
+							 + QStringLiteral("\\Veyon\\lock-bypass.hash");
+#else
+	const QString hashPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+							 + QStringLiteral("/lock-bypass.hash");
+#endif
+
+	QFile f(hashPath);
+	if (!f.open(QFile::ReadOnly | QFile::Text))
+	{
+		return false;
+	}
+
+	const QString storedHash = QString::fromUtf8(f.readAll()).trimmed();
+	if (storedHash.isEmpty())
+	{
+		return false;
+	}
+
+	const QByteArray salted = QByteArrayLiteral("veyon-custom-bypass:") + password.toUtf8();
+	const QString candidateHash = QString::fromLatin1(
+		QCryptographicHash::hash(salted, QCryptographicHash::Sha256).toHex());
+
+	return candidateHash.compare(storedHash, Qt::CaseInsensitive) == 0;
+}
+
+
+
+void LockWidget::promptBypassPassword()
+{
+	if (m_promptOpen)
+	{
+		return;
+	}
+	m_promptOpen = true;
+
+	// Temporarily release input lock so admin/teacher can type the bypass password
+	releaseKeyboard();
+	releaseMouse();
+	VeyonCore::platform().inputDeviceFunctions().enableInputDevices();
+	QGuiApplication::restoreOverrideCursor();
+	setCursor(Qt::ArrowCursor);
+
+	bool ok = false;
+	const QString password = QInputDialog::getText(
+		this,
+		tr("Emergency Unlock"),
+		tr("Enter bypass password to unlock this computer:"),
+		QLineEdit::Password,
+		QString(),
+		&ok);
+
+	if (ok && !password.isEmpty())
+	{
+		if (verifyBypassPassword(password))
+		{
+			m_promptOpen = false;
+			Q_EMIT bypassAccepted();
+			return;
+		}
+
+		QMessageBox::warning(this, tr("Emergency Unlock"),
+							 tr("Incorrect bypass password."));
+	}
+
+	// Re-engage lock if cancelled or wrong password
+	VeyonCore::platform().inputDeviceFunctions().disableInputDevices();
+	setCursor(Qt::BlankCursor);
+	QGuiApplication::setOverrideCursor(Qt::BlankCursor);
+	VeyonCore::platform().coreFunctions().raiseWindow(this, true);
+	setFocus();
+	grabMouse();
+	grabKeyboard();
+	m_promptOpen = false;
 }
