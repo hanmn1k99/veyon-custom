@@ -1,10 +1,20 @@
 // SPDX-FileCopyrightText: 2017-2026 Tobias Junghans <tobydox@veyon.io>
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <QApplication>
 #include <QDesktopServices>
+#include <QDialog>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
-#include <QTextDocumentFragment>
+#include <QPushButton>
+#include <QScreen>
+#include <QTextBrowser>
+#include <QVBoxLayout>
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 #include "ComputerControlInterface.h"
 #include "FeatureWorkerManager.h"
@@ -133,41 +143,90 @@ bool TextMessageFeaturePlugin::handleFeatureMessage(VeyonWorkerInterface& worker
 			vWarning() << "text message exceeds length limit, truncating";
 		}
 
-		auto messageBox = new QMessageBox(static_cast<QMessageBox::Icon>(message.argument(Argument::Icon).toInt()),
-										  title,
-										  TextMessageSanitizer::sanitizeHtml(text));
-		messageBox->setTextFormat(Qt::RichText);
-		messageBox->setTextInteractionFlags(Qt::TextBrowserInteraction | Qt::TextSelectableByKeyboard);
+		auto* dialog = new QDialog(nullptr,
+								   Qt::Window | Qt::WindowStaysOnTopHint | Qt::WindowTitleHint | Qt::CustomizeWindowHint);
+		dialog->setWindowTitle(title);
+		dialog->setMinimumSize(680, 420);
+		dialog->resize(720, 460);
+		dialog->setAttribute(Qt::WA_DeleteOnClose);
 
-		// QMessageBox opens links on its own and has no linkActivated signal, so take over
-		// link handling in its label and only open links which pass the scheme check again
-		auto label = messageBox->findChild<QLabel*>(QStringLiteral("qt_msgbox_label"));
-		if (label)
+		auto* mainLayout = new QVBoxLayout(dialog);
+		mainLayout->setContentsMargins(0, 0, 0, 16);
+		mainLayout->setSpacing(12);
+
+		// Prominent top banner
+		auto* headerWidget = new QWidget(dialog);
+		headerWidget->setStyleSheet(QStringLiteral("background-color: #0284c7; color: white;"));
+		auto* headerLayout = new QHBoxLayout(headerWidget);
+		headerLayout->setContentsMargins(20, 14, 20, 14);
+
+		auto* iconLabel = new QLabel(headerWidget);
+		iconLabel->setPixmap(QPixmap(QStringLiteral(":/textmessage/dialog-information.png"))
+								 .scaled(36, 36, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+		headerLayout->addWidget(iconLabel);
+
+		auto* titleLabel = new QLabel(title, headerWidget);
+		titleLabel->setStyleSheet(QStringLiteral("font-size: 18pt; font-weight: bold; color: white;"));
+		titleLabel->setWordWrap(true);
+		headerLayout->addWidget(titleLabel, 1);
+
+		mainLayout->addWidget(headerWidget);
+
+		// Large, clear message body
+		auto* textBrowser = new QTextBrowser(dialog);
+		textBrowser->setOpenLinks(false);
+		textBrowser->setOpenExternalLinks(false);
+		textBrowser->setStyleSheet(QStringLiteral(
+			"QTextBrowser { font-size: 16pt; padding: 14px; border: 1px solid #cbd5e1; "
+			"border-radius: 8px; margin-left: 18px; margin-right: 18px; }"));
+		textBrowser->document()->setDefaultStyleSheet(
+			QStringLiteral("body, p, div, span, li { font-size: 16pt; }"));
+		textBrowser->setHtml(TextMessageSanitizer::sanitizeHtml(text));
+
+		connect(textBrowser, &QTextBrowser::anchorClicked, textBrowser, [](const QUrl& link) {
+			if (TextMessageSanitizer::isAllowedLink(link))
+			{
+				QDesktopServices::openUrl(link);
+			}
+			else
+			{
+				vWarning() << "refusing to open link with disallowed scheme" << link.scheme();
+			}
+		});
+
+		mainLayout->addWidget(textBrowser, 1);
+
+		// Big clear OK button
+		auto* btnRow = new QHBoxLayout();
+		btnRow->setContentsMargins(18, 0, 18, 0);
+		auto* okButton = new QPushButton(tr("OK"), dialog);
+		okButton->setMinimumSize(160, 44);
+		okButton->setStyleSheet(QStringLiteral(
+			"QPushButton { font-size: 14pt; font-weight: bold; background-color: #0284c7; "
+			"color: white; border: none; border-radius: 8px; padding: 8px 24px; }"
+			"QPushButton:hover { background-color: #0369a1; }"));
+		connect(okButton, &QPushButton::clicked, dialog, &QDialog::accept);
+		btnRow->addStretch();
+		btnRow->addWidget(okButton);
+		btnRow->addStretch();
+		mainLayout->addLayout(btnRow);
+
+		// Center on primary screen
+		if (auto* screen = QGuiApplication::primaryScreen())
 		{
-			label->setOpenExternalLinks(false);
-			connect(label, &QLabel::linkActivated, label, [](const QString& link) {
-				const QUrl url(link.trimmed(), QUrl::StrictMode);
-				if (TextMessageSanitizer::isAllowedLink(url))
-				{
-					QDesktopServices::openUrl(url);
-				}
-				else
-				{
-					vWarning() << "refusing to open link with disallowed scheme" << url.scheme();
-				}
-			});
-		}
-		else
-		{
-			// fail closed: without control over link handling show plain text only
-			vWarning() << "message box label not found, disabling rich text";
-			messageBox->setTextFormat(Qt::PlainText);
-			messageBox->setText(QTextDocumentFragment::fromHtml(messageBox->text()).toPlainText());
+			const QRect avail = screen->availableGeometry();
+			dialog->move(avail.center() - dialog->rect().center());
 		}
 
-		messageBox->setAttribute(Qt::WA_DeleteOnClose);
-		messageBox->show();
-		VeyonCore::platform().coreFunctions().raiseWindow(messageBox, true);
+		QApplication::beep();
+		dialog->show();
+		VeyonCore::platform().coreFunctions().raiseWindow(dialog, true);
+
+#ifdef Q_OS_WIN
+		SetWindowPos(reinterpret_cast<HWND>(dialog->winId()),
+					 HWND_TOPMOST, 0, 0, 0, 0,
+					 SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+#endif
 
 		return true;
 	}

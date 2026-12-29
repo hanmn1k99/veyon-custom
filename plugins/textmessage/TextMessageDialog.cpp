@@ -19,6 +19,10 @@ TextMessageDialog::TextMessageDialog(QString& msgStr, QString& titleStr, QWidget
 {
 	ui->setupUi(this);
 
+	resize(600, 400);
+	ui->textEdit->setStyleSheet(QStringLiteral("font-size: 13pt;"));
+	ui->titleEdit->setStyleSheet(QStringLiteral("font-size: 12pt;"));
+
 	auto username = VeyonCore::platform().userFunctions().queryCurrentUserProperty(PlatformUserFunctions::UserProperty::FullName);
 	if (username.isEmpty())
 	{
